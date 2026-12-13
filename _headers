@@ -1,0 +1,11 @@
+/assets/*
+  Cache-Control: public, max-age=259200
+
+/data/*
+  Cache-Control: public, max-age=300
+
+/js/*
+  Cache-Control: public, max-age=300
+
+/css/*
+  Cache-Control: public, max-age=300

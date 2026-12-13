@@ -14,7 +14,7 @@ export async function render(root) {
   root.innerHTML = `
   <section class="hero hero-x" aria-roledescription="carousel" aria-label="Featured collections">
     ${SLIDES.map((s, i) => `<div class="slide ${i === 0 ? 'on' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${SLIDES.length}">
-      <img class="bg" src="${s.img}.webp" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>
+      <img class="bg" src="${s.img}-sm.webp" srcset="${s.img}-sm.webp 800w, ${s.img}.webp 1600w" sizes="100vw" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>
       <div class="wrap slide-in"><span class="eyebrow light">${esc(s.eyebrow)}</span><h1>${esc(s.h)}</h1><p>${esc(s.p)}</p>
         <div class="actions"><a class="btn btn-gold" href="${s.cta[1]}">${esc(s.cta[0])} ${icon('arrow')}</a><a class="btn btn-ghost-light" href="${s.alt[1]}">${esc(s.alt[0])}</a></div></div></div>`).join('')}
     <div class="hero-ctl"><div class="wrap"><div class="dots" role="tablist" aria-label="Choose slide">${SLIDES.map((_, i) => `<button class="dot ${i === 0 ? 'on' : ''}" type="button" role="tab" aria-label="Slide ${i + 1}" data-i="${i}"></button>`).join('')}</div>

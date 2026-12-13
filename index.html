@@ -13,8 +13,18 @@
 <link rel="icon" href="assets/brand/logo-ae.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261228">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="preload" href="data/catalog.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="js/chrome.js">
+<link rel="modulepreload" href="js/data.js">
+<link rel="modulepreload" href="js/ui.js">
+<link rel="modulepreload" href="js/store.js">
+<link rel="modulepreload" href="js/content.js">
+<link rel="modulepreload" href="js/config.js">
+<link rel="modulepreload" href="js/showroom-ui.js">
+<link rel="modulepreload" href="js/views/home.js">
+<link rel="stylesheet" href="css/site.css?v=20261229">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Aditya Enterprises",
 "address":{"@type":"PostalAddress","streetAddress":"6/270, Pathwari, Belanganj, Civil Lines","addressLocality":"Agra","addressRegion":"Uttar Pradesh","postalCode":"282003","addressCountry":"IN"},
@@ -31,7 +41,7 @@
 <nav class="mbar" id="mbar" aria-label="Quick actions"></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer"><button type="button" aria-label="Close">×</button><div><img alt=""><p></p></div></div>
-<script type="module" src="js/main.js?v=20261228"></script>
+<script type="module" src="js/main.js?v=20261229"></script>
 <noscript><p style="padding:40px;text-align:center">Please enable JavaScript to browse the catalogue.</p></noscript>
 </body>
 </html>
