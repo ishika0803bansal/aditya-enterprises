@@ -45,6 +45,10 @@ export async function render(root, { args }) {
   </div>`;
 
   const main = root.querySelector('#gal-main');
+  // fill the box without cutting tall photos off, but never enlarge a small photo more than 2x (keeps it sharp)
+  const fit = im => { if (im?.naturalWidth && !main.classList.contains('photo')) { im.style.maxWidth = im.naturalWidth * 2 + 'px'; im.style.maxHeight = im.naturalHeight * 2 + 'px'; } };
+  main.addEventListener('load', e => fit(e.target), true);
+  fit(main.querySelector('img'));
   root.querySelector('#thumbs')?.addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return; const im = imgs[+t.dataset.i]; main.className = 'gal-main' + (im.photo ? ' photo' : ''); main.innerHTML = `<img src="${esc(im.src)}" alt="${esc(p.name)}">`; root.querySelectorAll('#thumbs button').forEach(x => x.classList.toggle('on', x === t)); });
   // choosing a model shows that model's own photo (when it has one); clearing it restores the gallery
   root.querySelector('#v-sel')?.addEventListener('change', e => {

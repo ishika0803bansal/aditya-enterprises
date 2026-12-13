@@ -291,8 +291,8 @@ p{margin:0} ul{margin:0;padding:0;list-style:none}
 
 /* ================= Product page ================= */
 .pd{display:grid;gap:30px;padding-block:28px 40px}
-.gal-main{background:#fff;border-radius:var(--r-lg);aspect-ratio:1/1;display:grid;place-items:center;padding:clamp(16px,3vw,40px);box-shadow:var(--sh-1);overflow:hidden}
-.gal-main img{max-height:100%;width:auto;max-width:100%;object-fit:contain}
+.gal-main{background:#fff;border-radius:var(--r-lg);aspect-ratio:1/1;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:clamp(16px,3vw,40px);box-shadow:var(--sh-1);overflow:hidden}
+.gal-main img{width:100%;height:100%;margin:auto;object-fit:contain}
 .gal-main.photo{padding:0}.gal-main.photo img{width:100%;height:100%;object-fit:cover}
 .gal-thumbs{display:flex;gap:10px;margin-top:12px}
 .gal-thumbs button{width:76px;height:76px;border-radius:12px;border:2px solid transparent;background:#fff;padding:6px;box-shadow:var(--sh-1)}
