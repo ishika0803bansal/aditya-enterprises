@@ -2,7 +2,7 @@
 import { catalog, query, category, brand, countBy, product, facet, watts, ccts, volts } from '../data.js';
 import { esc, icon, setMeta, productCard, bindAdd, reveal, recentStrip } from "../ui.js";
 import { track } from "../store.js";
-import { CATS, APPLICATIONS, catOfRoute } from '../content.js';
+import { NAV_CATS, APPLICATIONS, catOfRoute } from '../content.js';
 
 const PAGE = 24;
 
@@ -29,7 +29,7 @@ export async function render(root, { args, params }) {
   <section class="banner"><img class="bg" src="${bannerImg}" alt=""><div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><span><a href="#/products">Products</a></span>${cat ? `<span>${esc(cat.name)}</span>` : ''}${brandOnly ? `<span>${esc(brandOnly.short)}</span>` : ''}</nav>
     <h1>${esc(title)}</h1><p>${esc(blurb)}</p>${xc ? `<span class="banner-brand">${esc(xc.brands)}</span>` : ''}</div></section>
-  ${!cat && !brandOnly ? `<section class="section" style="padding-bottom:20px"><div class="wrap"><div class="xcat-grid compact">${CATS.map(c => `<a class="xcat" href="${c.link}"><span class="xcat-img"><img src="${c.img}-sm.webp" alt="" loading="lazy"></span><span class="xcat-body"><b>${esc(c.name)}</b><span class="xcat-brand">${esc(c.brands)}</span></span></a>`).join('')}</div>
+  ${!cat && !brandOnly ? `<section class="section" style="padding-bottom:20px"><div class="wrap"><div class="xcat-grid compact">${NAV_CATS.map(c => `<a class="xcat" href="${c.link}"><span class="xcat-img"><img src="${c.img}-sm.webp" alt="" loading="lazy"></span><span class="xcat-body"><b>${esc(c.name)}</b><span class="xcat-brand">${esc(c.brands)}</span></span></a>`).join('')}</div>
     <div class="apps-guide"><div><span class="eyebrow">Where it's used</span><h2 style="font-size:clamp(26px,3vw,38px)">A complete electrical, lighting and building-solutions distributor.</h2></div>
       <dl>${APPLICATIONS.map(([p, w, href]) => `<a href="${href}"><dt>${esc(p)}</dt><dd>${esc(w)}</dd>${icon('arrow')}</a>`).join('')}</dl></div></div></section>` : ''}
   ${xc ? `<section class="cat-intro"><div class="wrap"><span class="ci-label">What we supply</span><ul>${xc.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></section>

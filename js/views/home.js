@@ -1,5 +1,5 @@
 import { esc, icon, setMeta, reveal } from '../ui.js';
-import { CATS, SPACES } from '../content.js';
+import { NAV_CATS, SPACES } from '../content.js';
 import { mountShowroom } from '../showroom-ui.js';
 
 const SLIDES = [
@@ -33,7 +33,7 @@ export async function render(root) {
 
   <section class="section"><div class="wrap">
     <div class="section-head reveal"><div><span class="eyebrow">Our Products</span><h2>Everything for the build,<br>from wall to ceiling.</h2></div><p>Six ranges from brands you already trust, all available from our Belanganj store with one consolidated quotation.</p></div>
-    <div class="xcat-grid">${CATS.map((c, i) => `<a class="xcat reveal" href="${c.link}" style="transition-delay:${(i % 3) * 70}ms">
+    <div class="xcat-grid">${NAV_CATS.map((c, i) => `<a class="xcat reveal" href="${c.link}" style="transition-delay:${(i % 3) * 70}ms">
       <span class="xcat-img"><img src="${c.img}-sm.webp" alt="" loading="lazy" width="800" height="450"></span>
       <span class="xcat-body"><span class="xcat-num">0${i + 1}</span><b>${esc(c.name)}</b><span class="xcat-line">${esc(c.line)}</span>
         <span class="xcat-brand">${esc(c.brands)}</span><span class="xcat-go">View range ${icon('arrow')}</span></span></a>`).join('')}</div>

@@ -3,7 +3,7 @@ import { BUSINESS as B } from './config.js';
 import { quote, compare } from './store.js';
 import { catalog, query, modelLabel, brand } from './data.js';
 import { $, $$, esc, icon } from './ui.js';
-import { CATS, SPACES } from './content.js';
+import { NAV_CATS, SPACES } from './content.js';
 
 export function mountChrome() {
   const { brands } = catalog();
@@ -14,7 +14,7 @@ export function mountChrome() {
       <a href="#/" data-nav="home">Home</a>
       <div class="dd"><button type="button" data-nav="products" aria-haspopup="true" onclick="location.hash='#/products'">Products ${icon('chev')}</button>
         <div class="dd-panel"><div class="dd-box dd-grid">
-          ${CATS.map(c => `<a href="${c.link}"><span class="dd-thumb"><img src="${c.img}-sm.webp" alt="" loading="lazy"></span><span><b>${esc(c.name)}</b><small>${esc(c.brands)}</small></span></a>`).join('')}
+          ${NAV_CATS.map(c => `<a href="${c.link}"><span class="dd-thumb"><img src="${c.img}-sm.webp" alt="" loading="lazy"></span><span><b>${esc(c.name)}</b><small>${esc(c.brands)}</small></span></a>`).join('')}
           <a class="dd-all" href="#/products">View all products ${icon('arrow')}</a>
         </div></div></div>
       <div class="dd"><button type="button" data-nav="spaces" aria-haspopup="true" onclick="location.hash='#/spaces'">Explore by Space ${icon('chev')}</button>
@@ -35,7 +35,7 @@ export function mountChrome() {
   $('#drawer').innerHTML = `<div class="drawer-scrim" data-close></div><div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="drawer-top">${logo}<button class="icon-btn" type="button" data-close aria-label="Close menu">${icon('close')}</button></div>
     <nav><a href="#/">Home</a>
-      <details><summary>Products ${icon('chev', 'chev')}</summary><div class="sub"><a href="#/products">All products</a>${CATS.map(c => `<a href="${c.link}">${esc(c.name)}</a>`).join('')}</div></details>
+      <details><summary>Products ${icon('chev', 'chev')}</summary><div class="sub"><a href="#/products">All products</a>${NAV_CATS.map(c => `<a href="${c.link}">${esc(c.name)}</a>`).join('')}</div></details>
       <details><summary>Explore by Space ${icon('chev', 'chev')}</summary><div class="sub"><a href="#/spaces">All spaces</a>${SPACES.map(s => `<a href="#/spaces/${s.id}">${esc(s.name)}</a>`).join('')}</div></details>
       <a href="#/showroom">Showroom</a><a href="#/projects">Projects</a><a href="#/gallery">Gallery</a><a href="#/brands">Brands</a><a href="#/about">About Us</a><a href="#/contact">Contact Us</a></nav>
     <a class="btn btn-primary btn-block" href="#/quote">Request a Quote <span class="badge on" data-qcount style="position:static;transform:none;margin-left:4px;background:#fff;color:var(--maroon)">0</span></a>
@@ -47,7 +47,7 @@ export function mountChrome() {
     <div><div class="logo" style="color:#fff"><span class="logo-mark" aria-hidden="true"><img src="assets/brand/logo-ae.png" alt=""></span><span class="logo-t"><b>Aditya Enterprises</b><span>Agra</span></span></div>
       <p>Authorised distributor of Panasonic Lighting, Anchor by Panasonic, Legrand and Jindal Poly Tubes, serving customers from Belanganj, Agra.</p>
       <div class="socials">${[['facebook', 'Facebook'], ['insta', 'Instagram'], ['youtube', 'YouTube']].map(([k, n]) => `<a href="${B.social[k === 'insta' ? 'instagram' : k] || '#/contact'}" aria-label="${n}" ${B.social[k === 'insta' ? 'instagram' : k] ? 'target="_blank" rel="noopener"' : ''}>${icon(k)}</a>`).join('')}</div></div>
-    <div><h4>Products</h4><ul>${CATS.map(c => `<li><a href="${c.link}">${esc(c.name)}</a></li>`).join('')}</ul></div>
+    <div><h4>Products</h4><ul>${NAV_CATS.map(c => `<li><a href="${c.link}">${esc(c.name)}</a></li>`).join('')}</ul></div>
     <div><h4>Explore by Space</h4><ul>${SPACES.map(s => `<li><a href="#/spaces/${s.id}">${esc(s.name)}</a></li>`).join('')}</ul></div>
     <div><h4>Brands & More</h4><ul>${brands.map(b => `<li><a href="#/brands/${b.id}">${esc(b.name)}</a></li>`).join('')}<li><a href="#/showroom">Showroom</a></li><li><a href="#/projects">Projects</a></li><li><a href="#/gallery">Gallery</a></li><li><a href="#/about">About Us</a></li></ul></div>
     <div><h4>Contact</h4><ul><li>${esc(B.address)}</li>${B.phones.map(p => `<li><a href="tel:${p.tel}">${p.display}</a></li>`).join('')}<li><a href="mailto:${B.email}">${esc(B.email)}</a></li></ul></div></div>

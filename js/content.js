@@ -11,7 +11,7 @@ export const CATS = [
     line: 'Premium modular switches, sockets and plates that look as good as the walls they sit on.',
     items: ['Modular switches', 'Electrical sockets', 'USB charging sockets', 'Fan regulators', 'Switch plates', 'Modular accessories'],
     range: [['Legrand Lyncus', 'Silent, minimalist switches', '#/products/switches?q=lyncus', 'leg-677200'], ['Legrand Myrius', 'IMD designer plates', '#/products/switches?q=myrius', 'leg-679200']] },
-  { id: 'pipes', name: 'Pipes & Conduits', img: 'assets/categories/cat-pipes', brands: 'Anchor by Panasonic · Jindal Poly Tubes', link: '#/products/pipes',
+  { id: 'pipes', name: 'Conduit Pipes & Fittings', img: 'assets/categories/cat-pipes', brands: 'Anchor by Panasonic · Jindal Poly Tubes', link: '#/products/pipes',
     line: 'Durable PVC conduit, casing and fittings for neat, safe wiring behind every wall.',
     items: ['PVC conduit pipes', 'Casing & capping', 'Junction boxes', 'Bends & couplers', 'PVC trunking', 'Pipe accessories'],
     uses: [
@@ -21,11 +21,11 @@ export const CATS = [
       ['Shops & showrooms', ['Routes for display lighting', 'Track-light power connections', 'Switch and socket points', 'Signage and display connections'], 'jp-casing']
     ],
     range: [['Conduit Pipes', 'Rigid PVC electrical conduit', '#/product/jp-conduit', 'jp-conduit'], ['Casing & Capping', 'Surface wiring channels', '#/product/jp-casing', 'jp-casing'], ['PVC Bends', 'Clean changes of direction', '#/product/jp-bends', 'jp-bends'], ['Couplers', 'Joint pipe runs securely', '#/product/jp-couplers', 'jp-couplers']] },
-  { id: 'protection', name: 'Electrical Protection & Distribution', short: 'Protection & Distribution', img: 'assets/categories/cat-protection', brands: 'Legrand', link: '#/products/protection',
+  { id: 'protection', name: 'Electrical Protection & Distribution Boards', short: 'Protection & Distribution Boards', img: 'assets/categories/cat-protection', brands: 'Legrand', link: '#/products/protection',
     line: 'Safe, efficient and scalable distribution for homes, shops and commercial buildings.',
     items: ['Distribution boards', 'MCBs', 'RCCBs', 'IP65 cabinets', 'DB accessories'],
     range: [['DX3 MCBs', 'Everyday circuit protection', '#/products/protection/mcbs', 'leg-408590'], ['DX3 RCCBs', 'Shock protection', '#/products/protection/rccbs', 'leg-411851'], ['Dizly Boards', 'Distribution boards in matt white', '#/products/protection/distribution-boards', 'leg-spn-20'], ['Plexo3 Cabinets', 'IP65 for harsh locations', '#/products/protection/enclosures', 'leg-601833']] },
-  { id: 'outdoor', name: 'Outdoor & Street Lighting', short: 'Outdoor Lighting', img: 'assets/categories/cat-outdoor', brands: 'Panasonic Lighting', link: '#/products/lighting/outdoor',
+  { id: 'outdoor', name: 'Outdoor & Street Lighting', hidden: true, short: 'Outdoor Lighting', img: 'assets/categories/cat-outdoor', brands: 'Panasonic Lighting', link: '#/products/lighting/outdoor',
     line: 'Light up façades, gardens, and streets with lighting built for the outdoors.',
     items: ['Flood lights', 'Street lights', 'Gate & bulkhead lights', 'Wall-mounted outdoor lights', 'Step lights', 'Façade lighting'],
     range: [['Street Lights', 'Roads, pathways and campuses', '#/product/pan-56', 'pan-56'], ['Flood Lights', 'Façades, signs and grounds', '#/product/pan-55', 'pan-55'], ['Elevation Lights', 'Grazing light on walls', '#/product/pan-67', 'pan-67'], ['Step Lights', 'Safe, soft light on stairs', '#/product/pan-61', 'pan-61']] }
@@ -129,6 +129,7 @@ export const APPLICATIONS = [
   ['Casing & capping', 'Surface wiring installations', '#/product/jp-casing']
 ];
 
+export const NAV_CATS = CATS.filter(c => !c.hidden);
 export const cat = id => CATS.find(c => c.id === id);
 export const space = id => SPACES.find(s => s.id === id);
 export const catOfRoute = (dataCat, sub) => (dataCat === 'lighting' && sub === 'outdoor') ? cat('outdoor') : cat(dataCat);
