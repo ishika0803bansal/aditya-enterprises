@@ -46,6 +46,12 @@ export async function render(root, { args }) {
 
   const main = root.querySelector('#gal-main');
   root.querySelector('#thumbs')?.addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return; const im = imgs[+t.dataset.i]; main.className = 'gal-main' + (im.photo ? ' photo' : ''); main.innerHTML = `<img src="${esc(im.src)}" alt="${esc(p.name)}">`; root.querySelectorAll('#thumbs button').forEach(x => x.classList.toggle('on', x === t)); });
+  // choosing a model shows that model's own photo (when it has one); clearing it restores the gallery
+  root.querySelector('#v-sel')?.addEventListener('change', e => {
+    const v = vars.find(x => x.id === e.target.value);
+    if (v?.img) { main.className = 'gal-main'; main.innerHTML = `<img src="${esc(v.img)}" alt="${esc(p.name + ' ' + v.model)}">`; root.querySelectorAll('#thumbs button').forEach(x => x.classList.remove('on')); }
+    else { const t = root.querySelector('#thumbs button') ; const cur = root.querySelector('#thumbs button.on') || t; if (cur) cur.click(); else if (imgs[0]) main.innerHTML = `<img src="${esc(imgs[0].src)}" alt="${esc(p.name)}">`; }
+  });
   const qty = root.querySelector('#qty-i');
   root.querySelector('.qty').addEventListener('click', e => { const d = e.target.closest('[data-q]'); if (d) qty.value = Math.max(1, (parseInt(qty.value, 10) || 1) + +d.dataset.q); });
   root.querySelector('#add-q').onclick = () => addToQuote(p.id, root.querySelector('#v-sel')?.value || '', qty.value);

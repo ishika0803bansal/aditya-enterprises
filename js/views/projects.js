@@ -2,7 +2,7 @@
 import { esc, icon, setMeta, reveal } from '../ui.js';
 
 const AREAS = [
-  ['Residential lighting', 'Homes, apartments and villas', 'COB spotlights, panels, bulbs and decorative lighting, with modular switches and DBs to match.', ['#/products/lighting/cob', 'Lighting'], ['#/spaces', 'Explore by room']],
+  ['Residential lighting', 'Homes, apartments and villas', 'COB spotlights, panels, lamps and decorative lighting, with modular switches and DBs to match.', ['#/products/lighting/cob', 'Lighting'], ['#/spaces', 'Explore by room']],
   ['Commercial buildings', 'Hotels, hospitals and institutions', 'Architectural lighting, switchgear and distribution boards for buildings that run all day.', ['#/products/protection', 'Protection & distribution'], ['#/products/lighting', 'Lighting']],
   ['Offices and retail stores', 'Workspaces, showrooms and shops', 'Even panel lighting, display spotlights, switches and sockets. We have fitted out 100+ retail counters.', ['#/products/lighting/panel', 'Panel lights'], ['#/products/switches', 'Switches & sockets']],
   ['Electrical infrastructure', 'Distribution and protection', 'MCBs, RCCBs and distribution boards from Legrand that keep every circuit protected and serviceable.', ['#/products/protection', 'MCBs & DBs'], ['#/quote', 'Request a quote']],
