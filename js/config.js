@@ -4,10 +4,10 @@ export const BUSINESS = {
   tagline: 'Electrical & Lighting Solutions',
   address: '6/270, Pathwari, Belanganj, Civil Lines, Agra, Uttar Pradesh 282003',
   phones: [
-    { display: '98370 20700', tel: '+919837020700' },
-    { display: '94127 50700', tel: '+919412750700' },
+    { display: '63962 30489', tel: '+916396230489' },
     { display: '87551 24900', tel: '+918755124900' },
-    { display: '63962 30489', tel: '+916396230489' }
+    { display: '94127 50700', tel: '+919412750700' },
+    { display: '98370 20700', tel: '+919837020700' }
   ],
   whatsapp: '916396230489',
   /* Enquiries are addressed to this inbox. */
