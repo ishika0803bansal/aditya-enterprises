@@ -5,6 +5,8 @@ const ITEMS = [
   ['assets/spaces/space-living', 'Homes', 'Living room with crystal chandelier and cove lighting'],
   ['assets/categories/cat-lighting', 'Homes', 'Double-height living room with ring chandelier and slatted TV wall'],
   ['assets/spaces/space-bedroom', 'Homes', 'Bedroom with backlit slat wall and cylinder pendants'],
+  ['assets/gallery/living-linear-lights.png', 'Homes', 'Open-plan living area with slim linear lights on the ceiling'],
+  ['assets/gallery/living-surface-spots.jpg', 'Homes', 'Living room wall washed by surface-mounted spot lights'],
   ['assets/spaces/space-kitchen', 'Homes', 'Modular kitchen with under-cabinet strips and dome pendants'],
   ['assets/spaces/space-bathroom', 'Homes', 'Bathroom with backlit mirror and lit niche'],
   ['assets/categories/cat-switches', 'Homes', 'Modular switch plates on a textured wall'],
