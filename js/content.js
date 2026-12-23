@@ -136,5 +136,6 @@ export const catOfRoute = (dataCat, sub) => (dataCat === 'lighting' && sub === '
 
 /** Downloadable brand catalogues shown on the Conduit Pipes page. Replace the file in assets/catalogues/ to update. */
 export const CATALOGUES = {
+  anchor: { href: 'assets/catalogues/anchor-conduit-catalogue.pdf', label: 'Download Anchor catalogue (PDF)' },
   jindal: { href: 'assets/catalogues/jindal-conduit-catalogue.pdf', label: 'Download Jindal catalogue (PDF)' }
 };
