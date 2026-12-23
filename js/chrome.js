@@ -45,7 +45,7 @@ export function mountChrome() {
 
   $('#ftr').innerHTML = `<div class="wrap"><div class="ftr-grid">
     <div><div class="logo" style="color:#fff"><span class="logo-mark" aria-hidden="true"><img src="assets/brand/logo-ae.png" alt=""></span><span class="logo-t"><b>Aditya Enterprises</b><span>Agra</span></span></div>
-      <p>Aditya Enterprises is an authorised distributor of Panasonic Lighting, Anchor by Panasonic, Legrand and Jindal Poly Tubes, based in Belanganj, Agra. We bring trusted brands, genuine products and a wide range of electrical solutions under one roof, backed by reliable service and honest guidance.</p>
+      <p>Aditya Enterprises is an <b>AUTHORISED DISTRIBUTOR</b> of Panasonic Lighting, Legrand Switches, MCB and Distribution Boxes, Anchor Conduit Pipe and Jindal Casing and Conduit, based in Belanganj, Agra.</p>
       <div class="socials">${[['facebook', 'Facebook'], ['insta', 'Instagram'], ['youtube', 'YouTube']].map(([k, n]) => `<a href="${B.social[k === 'insta' ? 'instagram' : k] || '#/contact'}" aria-label="${n}" ${B.social[k === 'insta' ? 'instagram' : k] ? 'target="_blank" rel="noopener"' : ''}>${icon(k)}</a>`).join('')}</div></div>
     <div><h4>Products</h4><ul>${NAV_CATS.map(c => `<li><a href="${c.link}">${esc(c.name)}</a></li>`).join('')}</ul></div>
     <div><h4>Explore by Space</h4><ul>${SPACES.map(s => `<li><a href="#/spaces/${s.id}">${esc(s.name)}</a></li>`).join('')}</ul></div>
