@@ -992,3 +992,4 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media(min-width:1100px){.xcat-grid:not(.compact){grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* nested sections on the pipes page line up with the cards above */
 .pipe-nest>.wrap{width:100%;margin:0}
+@media(max-width:560px){.pcat-explore{padding:24px 20px}.pcat-explore-btns{width:100%}.pcat-explore-btns .btn{width:100%;justify-content:center;white-space:normal;text-align:center}}
