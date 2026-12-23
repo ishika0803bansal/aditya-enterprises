@@ -2,7 +2,7 @@
 import { catalog, query, category, brand, countBy, product, facet, watts, ccts, volts } from '../data.js';
 import { esc, icon, setMeta, productCard, bindAdd, reveal, recentStrip } from "../ui.js";
 import { track } from "../store.js";
-import { NAV_CATS, APPLICATIONS, catOfRoute, CATALOGUES } from '../content.js';
+import { NAV_CATS, APPLICATIONS, catOfRoute, CATALOGUES, CAT_CATALOGUES } from '../content.js';
 
 const PAGE = 24;
 
@@ -55,6 +55,7 @@ export async function render(root, { args, params }) {
     <div class="pgrid" id="grid"></div>
     <div class="more-row" id="more"></div>
     ${isPipes ? pipeWhy() : ''}${isPipes && xc?.uses ? usesSection(xc) : ''}
+    ${cat && CAT_CATALOGUES[cat.id] ? '<div style="margin-top:clamp(32px,4vw,48px)">' + catalogueBlock(CAT_CATALOGUES[cat.id]) + '</div>' : ''}
     <div class="cta-band" style="margin-top:clamp(32px,4vw,48px)"><div><h2>Looking for something specific?</h2><p style="margin-top:12px">Share your requirements and get a customised quotation.</p></div>
       <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-gold" href="#/quote">Request a quote</a><a class="btn btn-ghost-light" href="#/contact">Talk to us</a></div></div>
   </div></section>`;
@@ -143,4 +144,7 @@ function pipeCards(brandId) {
   const dl = ids.map(id => CATALOGUES[id] ? `<a class="btn btn-primary" href="${CATALOGUES[id].href}" target="_blank" rel="noopener">${esc(CATALOGUES[id].label)}</a>` : '').join('');
   return `<div class="pcat-grid">${PIPE_CARDS.map(c => `<article class="pcat"><div class="pcat-img"><img src="${pick(c.img)}" alt="" loading="lazy"></div><div class="pcat-body"><h3>${esc(c.name)}</h3><p>${esc(pick(c.line))}</p></div></article>`).join('')}</div>
   <div class="pcat-explore"><div><span class="eyebrow">Explore our range</span><h2>Get the full range list</h2><p>Download our catalogue to get every code, size and grade in the range.</p></div><div class="pcat-explore-btns">${dl}</div></div>`;
+}
+function catalogueBlock(list) {
+  return `<div class="pcat-explore cat-pdfs"><div><span class="eyebrow">Download catalogues</span><h2>Browse the full range</h2><p>Download the catalogue for every code, size and finish in each series.</p></div><div class="pcat-explore-btns">${list.map(c => `<a class="btn btn-primary" href="${c.href}" target="_blank" rel="noopener">${esc(c.label)} (PDF)</a>`).join('')}</div></div>`;
 }

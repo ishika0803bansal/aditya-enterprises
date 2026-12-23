@@ -139,3 +139,17 @@ export const CATALOGUES = {
   anchor: { href: 'assets/catalogues/anchor-conduit-catalogue.pdf', label: 'Download Anchor catalogue (PDF)' },
   jindal: { href: 'assets/catalogues/jindal-conduit-catalogue.pdf', label: 'Download Jindal catalogue (PDF)' }
 };
+
+/* Price-free Legrand catalogues, shown as a download block on the product category pages. */
+export const CAT_CATALOGUES = {
+  switches: [
+    { label: 'Lyncus', href: 'assets/catalogues/legrand-lyncus-catalogue.pdf' },
+    { label: 'Allzy', href: 'assets/catalogues/legrand-allzy-catalogue.pdf' },
+    { label: 'Arteor', href: 'assets/catalogues/legrand-arteor-catalogue.pdf' },
+    { label: 'Arteor Advance', href: 'assets/catalogues/legrand-arteor-advance-catalogue.pdf' },
+    { label: 'Incara', href: 'assets/catalogues/legrand-incara-catalogue.pdf' }
+  ],
+  protection: [
+    { label: 'DPX3 Moulded Case Circuit Breakers', href: 'assets/catalogues/legrand-dpx3-catalogue.pdf' }
+  ]
+};
