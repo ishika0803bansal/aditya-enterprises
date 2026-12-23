@@ -70,11 +70,13 @@ export async function render(root, { args, params }) {
       grid.innerHTML = `<div class="empty-state">${icon('layers')}<h3>${soon ? 'Catalogue being added' : 'No products found'}</h3><p>${soon ? `We're adding ${esc(cat ? cat.name : 'this range')} to the website. The range is available through us. Tell us what you need and we'll send you a quote.` : 'Try a different word, or clear the filters.'}</p>${soon ? `<a class="btn btn-primary" href="#/contact">Enquire about this range</a>` : `<a class="btn btn-outline" href="#/products${cat ? '/' + cat.id : ''}">Clear filters</a>`}</div>`;
       more.innerHTML = ''; return;
     }
-    if (isPipes && !state.brand) {
+    if (isPipes && !state.brand && !state.q) {
+      count.textContent = '';
       grid.style.display = 'block';
-      grid.innerHTML = brands.filter(b => ['anchor', 'jindal'].includes(b.id)).map(b => { const l = list.filter(p => p.brand === b.id); return l.length ? `<div class="pipe-sec"><div class="pipe-head"><h2>${esc(b.name)}</h2>${CATALOGUES[b.id] ? `<a class="link-arrow" href="${CATALOGUES[b.id].href}" target="_blank" rel="noopener">${esc(CATALOGUES[b.id].label)} ${icon('arrow')}</a>` : ''}<a class="link-arrow" href="#/products/pipes?brand=${b.id}">View only ${esc(b.short || b.name)} ${icon('arrow')}</a></div><div class="pgrid">${l.map(productCard).join('')}</div></div>` : ''; }).join('');
+      grid.innerHTML = pipeCards();
       more.innerHTML = ''; return;
     }
+
     grid.style.display = '';
     grid.innerHTML = list.slice(0, state.shown).map(productCard).join('');
     more.innerHTML = list.length > state.shown ? `<button class="btn btn-outline" type="button" id="more-btn">Show more (${list.length - state.shown} remaining)</button>` : '';
@@ -97,7 +99,7 @@ function pipesNav(cat, pb, sub, subCounts, baseList, brands) {
   const bc = countBy(baseList, 'brand');
   const tabs = ['anchor', 'jindal'].map(id => { const b = brands.find(x => x.id === id); return b ? `<a href="#/products/pipes?brand=${id}" class="${pb === id ? 'on' : ''}">${esc(b.short || b.name)} <small>${bc[id] || 0}</small></a>` : ''; }).join('');
   const subs = pb ? cat.subs.filter(s => (s[0].startsWith('anchor-') ? 'anchor' : 'jindal') === pb) : [];
-  return `<div class="subnav"><div class="wrap" id="subnav"><a href="#/products/pipes" class="${!pb ? 'on' : ''}">Both brands</a>${tabs}</div>${subs.length ? `<div class="wrap subnav-2"><a href="#/products/pipes?brand=${pb}" class="${!sub ? 'on' : ''}">All ${esc(pb === 'anchor' ? 'Anchor' : 'Jindal')} <small>${bc[pb] || 0}</small></a>${subs.map(s => `<a href="#/products/pipes/${s[0]}" class="${sub === s[0] ? 'on' : ''}">${esc(s[1])} <small>${subCounts[s[0]] || 0}</small></a>`).join('')}</div>` : ''}</div>`;
+  return `<div class="subnav"><div class="wrap" id="subnav"><a href="#/products/pipes" class="${!pb ? 'on' : ''}">All categories</a>${tabs}</div>${subs.length ? `<div class="wrap subnav-2"><a href="#/products/pipes?brand=${pb}" class="${!sub ? 'on' : ''}">All ${esc(pb === 'anchor' ? 'Anchor' : 'Jindal')} <small>${bc[pb] || 0}</small></a>${subs.map(s => `<a href="#/products/pipes/${s[0]}" class="${sub === s[0] ? 'on' : ''}">${esc(s[1])} <small>${subCounts[s[0]] || 0}</small></a>`).join('')}</div>` : ''}</div>`;
 }
 function usesSection(xc) {
   return `<section class="section" style="padding-bottom:12px"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Where it goes</span><h2 style="font-size:clamp(28px,3.4vw,42px)">Where our conduit goes</h2></div><p>Conduit is what keeps wiring safe and serviceable for decades. Here's where contractors use it.</p></div>
@@ -110,4 +112,15 @@ function rangeSection(xc) {
 
 function catBar(c) {
   return `<div class="cat-dl"><div><b>Looking for something specific?</b><span>Download the full range with codes, sizes and grades.</span></div><a class="btn btn-primary" href="${c.href}" target="_blank" rel="noopener">${icon('arrow')} ${esc(c.label)}</a></div>`;
+}
+
+/* Conduit Pipes landing: one card per kind of product, with a choice of brand on the same image */
+const PIPE_CARDS = [
+  { name: 'Conduit Pipes', line: 'Rigid PVC conduit in light, medium and heavy grades.', img: 'assets/anchor/official-conduit.png', anchor: '#/products/pipes/anchor-conduit', jindal: '#/products/pipes/jindal-conduit' },
+  { name: 'Conduit Fittings & Boxes', line: 'Bends, couplers, tees, elbows, saddles and junction boxes.', img: 'assets/anchor/official-fittings.png', anchor: '#/products/pipes/anchor-fittings', jindal: '#/products/pipes/jindal-fittings' },
+  { name: 'Trunking, Casing & Capping', line: 'Neat surface channels for cables and wiring.', img: 'assets/anchor/official-trunking.png', anchor: '#/product/anc-trunking', jindal: '#/products/pipes/jindal-casing' }
+];
+function pipeCards() {
+  return `<div class="pcat-grid">${PIPE_CARDS.map(c => `<article class="pcat"><div class="pcat-img"><img src="${c.img}" alt="" loading="lazy"></div><div class="pcat-body"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p><div class="pcat-btns"><a class="btn btn-primary" href="${c.anchor}">Anchor</a><a class="btn btn-outline" href="${c.jindal}">Jindal</a></div></div></article>`).join('')}</div>
+  <div class="cat-dl-pair">${['anchor', 'jindal'].map(id => CATALOGUES[id] ? `<a class="btn btn-outline" href="${CATALOGUES[id].href}" target="_blank" rel="noopener">${esc(CATALOGUES[id].label)}</a>` : '').join('')}</div>`;
 }

@@ -966,3 +966,15 @@ a,button{-webkit-tap-highlight-color:transparent}
 .cat-dl span{font:400 14px var(--sans);color:var(--muted)}
 .pipe-head{align-items:center}
 .pipe-head .link-arrow+.link-arrow{margin-left:18px}
+/* Conduit Pipes landing cards */
+.pcat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pcat{background:#fff;border:1px solid var(--cream-line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 14px rgba(40,30,10,.05)}
+.pcat-img{aspect-ratio:4/3;background:#222;overflow:hidden}
+.pcat-img img{width:100%;height:100%;object-fit:cover;display:block}
+.pcat-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pcat-body h3{font-size:22px;margin:0}
+.pcat-body p{margin:0;color:var(--muted);font:400 14.5px/1.5 var(--sans)}
+.pcat-btns{display:flex;gap:10px;margin-top:auto;padding-top:14px}
+.pcat-btns .btn{flex:1;justify-content:center}
+.cat-dl-pair{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+@media(max-width:900px){.pcat-grid{grid-template-columns:1fr}}
