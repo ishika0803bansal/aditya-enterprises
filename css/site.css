@@ -988,3 +988,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 /* gradient text is painted only inside the element box, so give descenders room */
 .section-head h2,.space-intro h2,.sr-page h1{padding:.06em 0 .2em;margin-bottom:-.2em}
 .trust-stats b,.tb-item b{padding-bottom:.12em}
+/* four ranges: one even row on desktop, no orphan card */
+@media(min-width:1100px){.xcat-grid:not(.compact){grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* nested sections on the pipes page line up with the cards above */
+.pipe-nest>.wrap{width:100%;margin:0}
