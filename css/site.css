@@ -985,3 +985,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 .pcat-explore-btns{display:flex;gap:12px;flex-wrap:wrap}
 .more-row:empty{display:none}
 .pipe-nest{padding:0!important;margin-top:clamp(32px,4vw,48px);background:none!important}
+/* gradient text is painted only inside the element box, so give descenders room */
+.section-head h2,.space-intro h2,.sr-page h1{padding:.06em 0 .2em;margin-bottom:-.2em}
+.trust-stats b,.tb-item b{padding-bottom:.12em}
