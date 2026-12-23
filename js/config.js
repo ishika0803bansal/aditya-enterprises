@@ -9,6 +9,7 @@ export const BUSINESS = {
     { display: '94127 50700', tel: '+919412750700' },
     { display: '98370 20700', tel: '+919837020700' }
   ],
+  hours: 'Mon to Sat, 9:00 AM to 8:00 PM',
   whatsapp: '916396230489',
   /* Enquiries are addressed to this inbox. */
   email: 'adityabansal2910@gmail.com',

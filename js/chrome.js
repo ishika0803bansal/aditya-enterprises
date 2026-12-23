@@ -50,7 +50,7 @@ export function mountChrome() {
     <div><h4>Products</h4><ul>${NAV_CATS.map(c => `<li><a href="${c.link}">${esc(c.name)}</a></li>`).join('')}</ul></div>
     <div><h4>Explore by Space</h4><ul>${SPACES.map(s => `<li><a href="#/spaces/${s.id}">${esc(s.name)}</a></li>`).join('')}</ul></div>
     <div><h4>Brands & More</h4><ul>${brands.map(b => `<li><a href="#/brands/${b.id}">${esc(b.name)}</a></li>`).join('')}<li><a href="#/showroom">Showroom</a></li><li><a href="#/projects">Projects</a></li><li><a href="#/gallery">Gallery</a></li><li><a href="#/about">About Us</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li>${esc(B.address)}</li>${B.phones.map(p => `<li><a href="tel:${p.tel}">${p.display}</a></li>`).join('')}<li><a href="mailto:${B.email}">${esc(B.email)}</a></li></ul></div></div>
+    <div><h4>Contact</h4><ul><li>${esc(B.address)}</li><li>${esc(B.hours)}</li>${B.phones.map(p => `<li><a href="tel:${p.tel}">${p.display}</a></li>`).join('')}<li><a href="mailto:${B.email}">${esc(B.email)}</a></li></ul></div></div>
     <div class="copy"><span>© ${new Date().getFullYear()} Aditya Enterprises. All brand names and logos belong to their respective owners.</span><span>Prices on request. Please request a quote.</span></div></div>`;
 
   $('#mbar').innerHTML = `<a href="tel:${B.phones[0].tel}">${icon('phone')} Call</a><a href="https://wa.me/${B.whatsapp}?text=${encodeURIComponent('Hello Aditya Enterprises, I would like to enquire about your products.')}" target="_blank" rel="noopener">${icon('chat')} WhatsApp</a><a class="q" href="#/quote">${icon('list')} Quote <span class="badge" data-qcount>0</span></a>`;

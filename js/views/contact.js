@@ -8,7 +8,7 @@ export async function render(root) {
   root.innerHTML = `<section class="banner"><div class="wrap"><nav class="crumbs"><a href="#/">Home</a><span>Contact Us</span></nav><h1>Contact Us</h1><p>Call, message or write to us. We'll be glad to help.</p></div></section>
   <section class="section" style="padding-top:clamp(36px,5vw,60px)"><div class="wrap contact-grid">
     <div class="c-card"><h3>Aditya Enterprises</h3>
-      <div class="c-list"><div>${icon('pin')}<span><small>Address</small>${esc(B.address)}</span></div>
+      <div class="c-list"><div>${icon('pin')}<span><small>Address</small>${esc(B.address)}</span></div><div>${icon('clock')}<span><small>Opening hours</small>${esc(B.hours)}</span></div>
         <a href="mailto:${B.email}">${icon('mail')}<span><small>Email</small>${esc(B.email)}</span></a></div>
       <p style="margin:20px 0 10px;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">Call us</p>
       <div class="phones">${B.phones.map(p => `<a href="tel:${p.tel}">${icon('phone')} ${p.display}</a>`).join('')}</div>
