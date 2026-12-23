@@ -129,7 +129,8 @@ const PIPE_CARDS = [
 ];
 function pipeCards(brandId) {
   const k = brandId || 'all', pick = v => (v && typeof v === 'object') ? (v[k] || v.all) : v;
-  const btns = c => brandId ? `<a class="btn btn-primary" href="${c.href[brandId]}">View products</a>` : `<a class="btn btn-primary" href="${c.href.anchor}">Anchor</a><a class="btn btn-outline" href="${c.href.jindal}">Jindal</a>`;
-  const dl = (brandId ? [brandId] : ['anchor', 'jindal']).map(id => CATALOGUES[id] ? `<a class="btn btn-outline" href="${CATALOGUES[id].href}" target="_blank" rel="noopener">${esc(CATALOGUES[id].label)}</a>` : '').join('');
-  return `<div class="pcat-grid">${PIPE_CARDS.map(c => `<article class="pcat"><div class="pcat-img"><img src="${pick(c.img)}" alt="" loading="lazy"></div><div class="pcat-body"><h3>${esc(c.name)}</h3><p>${esc(pick(c.line))}</p><div class="pcat-btns">${btns(c)}</div></div></article>`).join('')}</div><div class="cat-dl-pair">${dl}</div>`;
+  const ids = brandId ? [brandId] : ['anchor', 'jindal'];
+  const dl = ids.map(id => CATALOGUES[id] ? `<a class="btn btn-primary" href="${CATALOGUES[id].href}" target="_blank" rel="noopener">${esc(CATALOGUES[id].label)}</a>` : '').join('');
+  return `<div class="pcat-grid">${PIPE_CARDS.map(c => `<article class="pcat"><div class="pcat-img"><img src="${pick(c.img)}" alt="" loading="lazy"></div><div class="pcat-body"><h3>${esc(c.name)}</h3><p>${esc(pick(c.line))}</p></div></article>`).join('')}</div>
+  <div class="pcat-explore"><div><span class="eyebrow">Explore our range</span><h2>Looking for something specific?</h2><p>Download our catalogue to get every code, size and grade in the range.</p></div><div class="pcat-explore-btns">${dl}</div></div>`;
 }

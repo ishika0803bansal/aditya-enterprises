@@ -978,3 +978,8 @@ a,button{-webkit-tap-highlight-color:transparent}
 .pcat-btns .btn{flex:1;justify-content:center}
 .cat-dl-pair{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
 @media(max-width:900px){.pcat-grid{grid-template-columns:1fr}}
+.pcat-body{gap:6px;padding-bottom:26px}
+.pcat-explore{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:34px;padding:30px 34px;border-radius:22px;background:#fff;border:1px solid var(--cream-line)}
+.pcat-explore h2{font-size:clamp(24px,2.6vw,32px);margin:6px 0 6px}
+.pcat-explore p{margin:0;color:var(--muted)}
+.pcat-explore-btns{display:flex;gap:12px;flex-wrap:wrap}
