@@ -39,12 +39,12 @@ export async function render(root, { args, params }) {
       <div class="range-grid">${xc.range.map(([n, d, href, pid]) => { const p = product(pid); return `<a class="range" href="${href}"><span class="range-img">${p && p.images[0] ? `<img src="${esc(p.images[0])}" alt="" loading="lazy">` : ''}</span><b>${esc(n)}</b><small>${esc(d)}</small></a>`; }).join('')}</div></div></section>` : ''}
     ${xc.uses && !isPipes ? `<section class="section" style="padding-bottom:12px"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Where it goes</span><h2 style="font-size:clamp(28px,3.4vw,42px)">Where our conduit goes</h2></div><p>Conduit is what keeps wiring safe and serviceable for decades. Here's where contractors use it.</p></div>
       <div class="uses-grid">${xc.uses.map(([t, list, pid], i) => `<article class="use"><span class="use-n">${String.fromCharCode(65 + i)}</span><h3>${esc(t)}</h3><ul>${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="link-arrow" href="#/product/${pid}">See the product ${icon('arrow')}</a></article>`).join('')}</div></div></section>` : ''}` : ''}
-  ${isPipes ? pipesNav(cat, state.brand, state.sub, subCounts, baseList, brands) : subs.length ?`<div class="subnav"><div class="wrap" id="subnav">
+  ${isPipes ? (subId ? pipesNav(cat, state.brand, state.sub, subCounts, baseList, brands) : "") : subs.length ?`<div class="subnav"><div class="wrap" id="subnav">
     <a href="#/products/${cat.id}" data-sub="" class="${!state.sub ? 'on' : ''}">All <small>${baseList.length}</small></a>
     ${subs.map(s => `<a href="#/products/${cat.id}/${s[0]}" data-sub="${s[0]}" class="${state.sub === s[0] ? 'on' : ''}" ${subCounts[s[0]] ? '' : 'style="opacity:.55"'}>${esc(s[1])} <small>${subCounts[s[0]] || 0}</small></a>`).join('')}</div></div>` : ''}
   <section class="section" style="padding-top:12px"><div class="wrap">
     ${isPipes && state.sub && CATALOGUES[state.brand] ? catBar(CATALOGUES[state.brand]) : ''}
-    <div class="toolbar"><div class="tb-row">
+    <div class="toolbar" ${isPipes && !subId ? 'style="display:none"' : ''}><div class="tb-row">
       <label class="field-search">${icon('search')}<span class="sr">Search this list</span><input id="f-q" type="search" placeholder="Search by name or model number" value="${esc(state.q)}" autocomplete="off"></label>
       ${!brandOnly && !isPipes && Object.keys(brandCounts).length > 1 ? `<select class="select" id="f-brand" aria-label="Filter by brand"><option value="">All brands</option>${brands.filter(b => brandCounts[b.id]).map(b => `<option value="${b.id}" ${state.brand === b.id ? 'selected' : ''}>${esc(b.name)} (${brandCounts[b.id]})</option>`).join('')}</select>` : ''}
       ${facetSel("f-watt", "Wattage", facet(baseList, watts))}${facetSel("f-cct", "Colour temperature", facet(baseList, ccts))}${facetSel("f-volt", "Voltage", facet(baseList, volts))}
