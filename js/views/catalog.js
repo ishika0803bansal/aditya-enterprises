@@ -38,7 +38,7 @@ export async function render(root, { args, params }) {
     ${xc.range && !isPipes && !(subId && xc.id === 'lighting') ? `<section class="section" style="padding-bottom:12px"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Explore our range</span><h2 style="font-size:clamp(28px,3.4vw,42px)">Popular in ${esc(xc.short || xc.name)}</h2></div></div>
       <div class="range-grid">${xc.range.map(([n, d, href, pid]) => { const p = product(pid); return `<a class="range" href="${href}"><span class="range-img">${p && p.images[0] ? `<img src="${esc(p.images[0])}" alt="" loading="lazy">` : ''}</span><b>${esc(n)}</b><small>${esc(d)}</small></a>`; }).join('')}</div></div></section>` : ''}
     ${xc.uses && !isPipes ? `<section class="section" style="padding-bottom:12px"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Where it goes</span><h2 style="font-size:clamp(28px,3.4vw,42px)">Where our conduit goes</h2></div><p>Conduit is what keeps wiring safe and serviceable for decades. Here's where contractors use it.</p></div>
-      <div class="uses-grid">${xc.uses.map(([t, list, pid], i) => `<article class="use"><span class="use-n">${String.fromCharCode(65 + i)}</span><h3>${esc(t)}</h3><ul>${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="link-arrow" href="#/product/${pid}">See the product ${icon('arrow')}</a></article>`).join('')}</div></div></section>` : ''}` : ''}
+      <div class="uses-grid">${xc.uses.map(([t, list, pid], i) => `<article class="use"><span class="use-n">${String.fromCharCode(65 + i)}</span><h3>${esc(t)}</h3><ul>${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div></div></section>` : ''}` : ''}
   ${isPipes ? (subId ? pipesNav(cat, state.brand, state.sub, subCounts, baseList, brands) : "") : subs.length ?`<div class="subnav"><div class="wrap" id="subnav">
     <a href="#/products/${cat.id}" data-sub="" class="${!state.sub ? 'on' : ''}">All <small>${baseList.length}</small></a>
     ${subs.map(s => `<a href="#/products/${cat.id}/${s[0]}" data-sub="${s[0]}" class="${state.sub === s[0] ? 'on' : ''}" ${subCounts[s[0]] ? '' : 'style="opacity:.55"'}>${esc(s[1])} <small>${subCounts[s[0]] || 0}</small></a>`).join('')}</div></div>` : ''}
@@ -54,7 +54,7 @@ export async function render(root, { args, params }) {
     <p class="result-count" id="count" aria-live="polite"></p>
     <div class="pgrid" id="grid"></div>
     <div class="more-row" id="more"></div>
-    ${isPipes && xc?.range ? rangeSection(xc) : ''}${isPipes && xc?.uses ? usesSection(xc) : ''}
+    ${isPipes ? pipeWhy() : ''}${isPipes && xc?.uses ? usesSection(xc) : ''}
     <div class="cta-band" style="margin-top:56px"><div><h2>Looking for something specific?</h2><p style="margin-top:12px">Share your requirements and get a customised quotation. We stock far more than we can list here.</p></div>
       <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-gold" href="#/quote">Request a quote</a><a class="btn btn-ghost-light" href="#/contact">Talk to us</a></div></div>
   </div></section>`;
@@ -103,7 +103,17 @@ function pipesNav(cat, pb, sub, subCounts, baseList, brands) {
 }
 function usesSection(xc) {
   return `<section class="section" style="padding-bottom:12px"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Where it goes</span><h2 style="font-size:clamp(28px,3.4vw,42px)">Where our conduit goes</h2></div><p>Conduit is what keeps wiring safe and serviceable for decades. Here's where contractors use it.</p></div>
-      <div class="uses-grid">${xc.uses.map(([t, list, pid], i) => `<article class="use"><span class="use-n">${String.fromCharCode(65 + i)}</span><h3>${esc(t)}</h3><ul>${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="link-arrow" href="#/product/${pid}">See the product ${icon('arrow')}</a></article>`).join('')}</div></div></section>`;
+      <div class="uses-grid">${xc.uses.map(([t, list, pid], i) => `<article class="use"><span class="use-n">${String.fromCharCode(65 + i)}</span><h3>${esc(t)}</h3><ul>${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div></div></section>`;
+}
+function pipeWhy() {
+  const items = [
+    ['Safe wiring', 'Rigid PVC conduit shields cables from moisture, impact and abrasion, and is flame-retardant and non-conducting.'],
+    ['Built to last', 'Corrosion-free and UV-stable grades give decades of service inside walls, ceilings and exposed runs.'],
+    ['Easy to install', 'Light, easy to cut and bend, with matching boxes, bends and couplers for neat, quick site work.'],
+    ['Easy to maintain', 'Cables can be drawn, replaced or added later without breaking walls, so upgrades stay simple.']
+  ];
+  return `<section class="section" style="padding-bottom:12px"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Why PVC conduit</span><h2 style="font-size:clamp(28px,3.4vw,42px)">Wiring that stays safe for decades</h2></div></div>
+      <div class="pillars pillars-4">${items.map(([t, d]) => `<article class="pillar"><h4>${esc(t)}</h4><p>${esc(d)}</p></article>`).join('')}</div></div></section>`;
 }
 function rangeSection(xc) {
   return `<section class="section" style="padding-bottom:12px"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Explore our range</span><h2 style="font-size:clamp(28px,3.4vw,42px)">Popular in ${esc(xc.short || xc.name)}</h2></div></div>
