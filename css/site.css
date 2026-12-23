@@ -948,3 +948,16 @@ a,button{-webkit-tap-highlight-color:transparent}
 .pipe-sec{margin-bottom:56px}
 .pipe-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--navy)}
 .pipe-head h2{font-size:clamp(24px,2.6vw,34px)}
+/* colour / finish picker on product pages */
+.opt{margin:18px 0 4px}
+.opt-l{display:block;font:500 13.5px var(--sans);color:var(--muted);margin-bottom:10px}
+.opt-l b{color:var(--navy);font-weight:600}
+.opt-row{display:flex;flex-wrap:wrap;gap:10px}
+.sw{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:84px;padding:8px 6px 9px;border:1.5px solid var(--cream-line);border-radius:14px;background:#fff;text-decoration:none;color:var(--navy);font:500 12px/1.25 var(--sans);text-align:center;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.sw img{width:56px;height:56px;object-fit:contain}
+.sw .dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.18);flex:none}
+.sw:hover{border-color:var(--gold);transform:translateY(-2px)}
+.sw.on{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.sw.chip{flex-direction:row;width:auto;padding:9px 16px 9px 12px;border-radius:99px;gap:8px;font-size:13.5px}
+.sw.chip:hover{transform:none}
+.sw.chip.on{background:var(--navy);color:#fff}

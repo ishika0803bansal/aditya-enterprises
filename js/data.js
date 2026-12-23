@@ -56,3 +56,28 @@ export const watts = p => [...new Set((p.variants || []).map(v => v.watts).filte
 export const ccts = p => [...new Set((p.variants || []).map(v => v.cct).filter(Boolean))];
 export const volts = p => { const v = p.specs?.['Voltage range']; return v ? [v.trim()] : []; };
 export const facet = (list, fn) => [...new Set(list.flatMap(fn))].sort((a, b) => (parseFloat(a) || 0) - (parseFloat(b) || 0) || a.localeCompare(b));
+
+/* ---- colour options ----
+   Legrand lists every colour of a switch as its own product ("... - White", "... - Matt Black").
+   Group products whose names differ only by that trailing colour, so a product page can offer swatches. */
+export const COLOUR_HEX = { 'White': '#ffffff', 'Classic White': '#f4f1ea', 'Matt Black': '#232323', 'Black': '#111111', 'Chic Grey': '#8d8f92', 'Champagne': '#d9c3a0', 'Magnesium': '#a9adb3', 'Charcoal Grey': '#4a4d52', 'Sand': '#cdbb9a', 'Silver': '#c4c7cc', 'Gold': '#cfa84f', 'Dark Fade': '#3b3b3d', 'Aluminium Champagne': '#d6c7ad', 'Alu SunSet': '#c98a4a', 'Pearl Champagne': '#e6d9c4', 'Ice Black': '#1d2227', 'Ice White': '#f2f6f8', 'Sonic Silver': '#b8bcc2', 'Rose Gold': '#c98f7e', 'Steel': '#9aa0a6', 'Sky': '#9cc3e3', 'Pixel': '#cfcfcf', 'Night': '#1c2233', 'Walnut': '#6b4a32', 'Oak': '#b88b55', 'Optic': '#e9eef2', 'Copper': '#b8693a', 'Moon': '#d8d6d0', 'Ice': '#dbe8ee', 'Space': '#5b6068', 'Gun Black': '#2b2d33', 'Brushed Aluminium': '#bfc3c8', 'Aluminium': '#c3c7cc', 'Ivory': '#f3ecd8', 'Metal': '#9aa0a6' };
+const COLOUR_RE = new RegExp('\\s*[-\\u2013]\\s*(' + Object.keys(COLOUR_HEX).sort((a, b) => b.length - a.length).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\s*$', 'i');
+let groups = null;
+function buildGroups() {
+  groups = new Map();
+  db.products.forEach(p => {
+    if (p.variants?.length || !p.images?.length) return;
+    const m = p.name.match(COLOUR_RE); if (!m) return;
+    const key = p.brand + '|' + p.name.slice(0, m.index);
+    p._colour = Object.keys(COLOUR_HEX).find(k => k.toLowerCase() === m[1].toLowerCase());
+    (groups.get(key) || groups.set(key, []).get(key)).push(p);
+  });
+  [...groups].forEach(([k, l]) => { if (l.length < 2) groups.delete(k); });
+}
+/** other colours of the same product (including itself), or [] when it has no colour twins */
+export function colourOptions(p) {
+  if (!groups) buildGroups();
+  if (!p._colour) return [];
+  const l = groups.get(p.brand + '|' + p.name.slice(0, p.name.match(COLOUR_RE).index));
+  return l ? [...l].sort((a, b) => Object.keys(COLOUR_HEX).indexOf(a._colour) - Object.keys(COLOUR_HEX).indexOf(b._colour)) : [];
+}

@@ -1,4 +1,4 @@
-import { product, brand, category, subName, related } from '../data.js';
+import { product, brand, category, subName, related, colourOptions, COLOUR_HEX } from '../data.js';
 import { esc, icon, setMeta, productCard, bindAdd, addToQuote, reveal, setStructured, recentStrip } from "../ui.js";
 import { recent, compare, track } from "../store.js";
 
@@ -12,6 +12,10 @@ export async function render(root, { args }) {
   const vars = p.variants || [];
   const hasDetail = vars.some(v => v.detail);
   const rel = related(p);
+  const twins = colourOptions(p);
+  const finishes = [...new Set(vars.map(v => (v.finish || '').replace(/^-/, '').trim()).filter(Boolean))];
+  const showFin = finishes.length > 1 && finishes.every(f => COLOUR_HEX[f]);
+  const swatch = name => `<i class="dot" style="background:${COLOUR_HEX[name] || '#ddd'}"></i>`;
   const recentHtml = recentStrip();
   recent.push(p.id); track("view_item", { item_id: p.id, item_name: p.name });
   setStructured({ "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.desc, brand: { "@type": "Brand", name: b?.name }, category: c?.name, sku: p.model || vars[0]?.model || p.id, image: p.images.slice(0, 3).map(i => new URL(i, location.href.split("#")[0]).href) });
@@ -26,6 +30,8 @@ export async function render(root, { args }) {
       <h1>${esc(p.name)}</h1>
       <p class="pd-model">${p.model ? `Model number: <b>${esc(p.model)}</b>` : vars.length ? `<b>${vars.length}</b> model numbers available. Choose one below.` : ''}</p>
       <p class="pd-desc">${esc(p.desc)}</p>
+      ${twins.length > 1 ? `<div class="opt"><span class="opt-l">Colour: <b>${esc(p._colour)}</b></span><div class="opt-row">${twins.map(s => `<a class="sw${s.id === p.id ? ' on' : ''}" href="#/product/${s.id}" title="${esc(s._colour)}" aria-label="${esc(s._colour)}"><img src="${esc(s.images[0])}" alt="" loading="lazy">${swatch(s._colour)}<span>${esc(s._colour)}</span></a>`).join('')}</div></div>` : ''}
+      ${showFin ? `<div class="opt"><span class="opt-l">Finish: <b id="fin-name">All</b></span><div class="opt-row" id="fin-row">${finishes.map(f => `<button type="button" class="sw chip" data-fin="${esc(f)}">${swatch(f)}<span>${esc(f)}</span></button>`).join('')}</div></div>` : ''}
       <div class="buybox">
         ${vars.length ? `<div><label for="v-sel">Select model</label><select class="select" id="v-sel"><option value="">${vars.length > 1 ? 'Choose a model (optional)' : ''}</option>${vars.map(v => `<option value="${esc(v.id)}">${esc(v.label)}${v.detail ? ' · ' + esc(v.detail) : ''} (${esc(v.model)})</option>`).join('')}</select></div>` : ''}
         <div><label for="qty-i">Quantity</label><div style="margin-top:6px"><div class="qty"><button type="button" data-q="-1" aria-label="Decrease quantity">−</button><input id="qty-i" type="number" min="1" max="9999" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-q="1" aria-label="Increase quantity">+</button></div></div></div>
@@ -55,6 +61,21 @@ export async function render(root, { args }) {
     const v = vars.find(x => x.id === e.target.value);
     if (v?.img) { main.className = 'gal-main'; main.innerHTML = `<img src="${esc(v.img)}" alt="${esc(p.name + ' ' + v.model)}">`; root.querySelectorAll('#thumbs button').forEach(x => x.classList.remove('on')); }
     else { const t = root.querySelector('#thumbs button') ; const cur = root.querySelector('#thumbs button.on') || t; if (cur) cur.click(); else if (imgs[0]) main.innerHTML = `<img src="${esc(imgs[0].src)}" alt="${esc(p.name)}">`; }
+  });
+  // finish chips narrow the model list and show that finish's photo when one exists
+  const sel = root.querySelector('#v-sel');
+  const finOf = v => (v.finish || '').replace(/^-/, '').trim();
+  const optHtml = list => `<option value="">${vars.length > 1 ? 'Choose a model (optional)' : ''}</option>${list.map(v => `<option value="${esc(v.id)}">${esc(v.label)}${v.detail ? ' · ' + esc(v.detail) : ''} (${esc(v.model)})</option>`).join('')}`;
+  root.querySelector('#fin-row')?.addEventListener('click', e => {
+    const b = e.target.closest('[data-fin]'); if (!b) return;
+    const on = !b.classList.contains('on');
+    root.querySelectorAll('#fin-row .sw').forEach(x => x.classList.toggle('on', on && x === b));
+    root.querySelector('#fin-name').textContent = on ? b.dataset.fin : 'All';
+    const list = on ? vars.filter(v => finOf(v) === b.dataset.fin) : vars;
+    sel.innerHTML = optHtml(list);
+    const pic = on && list.find(v => v.img);
+    if (pic) { main.className = 'gal-main'; main.innerHTML = `<img src="${esc(pic.img)}" alt="${esc(p.name + ' ' + b.dataset.fin)}">`; root.querySelectorAll('#thumbs button').forEach(x => x.classList.remove('on')); }
+    else if (!on) { (root.querySelector('#thumbs button.on') || root.querySelector('#thumbs button'))?.click(); }
   });
   const qty = root.querySelector('#qty-i');
   root.querySelector('.qty').addEventListener('click', e => { const d = e.target.closest('[data-q]'); if (d) qty.value = Math.max(1, (parseInt(qty.value, 10) || 1) + +d.dataset.q); });
