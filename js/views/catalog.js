@@ -43,7 +43,7 @@ export async function render(root, { args, params }) {
     <a href="#/products/${cat.id}" data-sub="" class="${!state.sub ? 'on' : ''}">All <small>${baseList.length}</small></a>
     ${subs.map(s => `<a href="#/products/${cat.id}/${s[0]}" data-sub="${s[0]}" class="${state.sub === s[0] ? 'on' : ''}" ${subCounts[s[0]] ? '' : 'style="opacity:.55"'}>${esc(s[1])} <small>${subCounts[s[0]] || 0}</small></a>`).join('')}</div></div>` : ''}
   <section class="section" style="padding-top:12px"><div class="wrap">
-    ${isPipes && CATALOGUES[state.brand] ? catBar(CATALOGUES[state.brand]) : ''}
+    ${isPipes && state.sub && CATALOGUES[state.brand] ? catBar(CATALOGUES[state.brand]) : ''}
     <div class="toolbar"><div class="tb-row">
       <label class="field-search">${icon('search')}<span class="sr">Search this list</span><input id="f-q" type="search" placeholder="Search by name or model number" value="${esc(state.q)}" autocomplete="off"></label>
       ${!brandOnly && !isPipes && Object.keys(brandCounts).length > 1 ? `<select class="select" id="f-brand" aria-label="Filter by brand"><option value="">All brands</option>${brands.filter(b => brandCounts[b.id]).map(b => `<option value="${b.id}" ${state.brand === b.id ? 'selected' : ''}>${esc(b.name)} (${brandCounts[b.id]})</option>`).join('')}</select>` : ''}
@@ -70,10 +70,10 @@ export async function render(root, { args, params }) {
       grid.innerHTML = `<div class="empty-state">${icon('layers')}<h3>${soon ? 'Catalogue being added' : 'No products found'}</h3><p>${soon ? `We're adding ${esc(cat ? cat.name : 'this range')} to the website. The range is available through us. Tell us what you need and we'll send you a quote.` : 'Try a different word, or clear the filters.'}</p>${soon ? `<a class="btn btn-primary" href="#/contact">Enquire about this range</a>` : `<a class="btn btn-outline" href="#/products${cat ? '/' + cat.id : ''}">Clear filters</a>`}</div>`;
       more.innerHTML = ''; return;
     }
-    if (isPipes && !state.brand && !state.q) {
+    if (isPipes && !state.sub && !state.q) {
       count.textContent = '';
       grid.style.display = 'block';
-      grid.innerHTML = pipeCards();
+      grid.innerHTML = pipeCards(state.brand);
       more.innerHTML = ''; return;
     }
 
@@ -114,13 +114,22 @@ function catBar(c) {
   return `<div class="cat-dl"><div><b>Looking for something specific?</b><span>Download the full range with codes, sizes and grades.</span></div><a class="btn btn-primary" href="${c.href}" target="_blank" rel="noopener">${icon('arrow')} ${esc(c.label)}</a></div>`;
 }
 
-/* Conduit Pipes landing: one card per kind of product, with a choice of brand on the same image */
+/* Conduit Pipes landing: the same three cards for every brand. "All categories" shows both brands on one image;
+   the Anchor and Jindal tabs show that brand's own photos and a single button. */
 const PIPE_CARDS = [
-  { name: 'Conduit Pipes', line: 'Rigid PVC conduit in light, medium and heavy grades.', img: 'assets/anchor/official-conduit.png', anchor: '#/products/pipes/anchor-conduit', jindal: '#/products/pipes/jindal-conduit' },
-  { name: 'Conduit Fittings & Boxes', line: 'Bends, couplers, tees, elbows, saddles and junction boxes.', img: 'assets/anchor/official-fittings.png', anchor: '#/products/pipes/anchor-fittings', jindal: '#/products/pipes/jindal-fittings' },
-  { name: 'Trunking, Casing & Capping', line: 'Neat surface channels for cables and wiring.', img: 'assets/anchor/official-trunking.png', anchor: '#/product/anc-trunking', jindal: '#/products/pipes/jindal-casing' }
+  { name: 'Conduit Pipes', line: 'Rigid PVC conduit in light, medium and heavy grades.',
+    img: { all: 'assets/anchor/official-conduit.png', anchor: 'assets/anchor/official-conduit.png', jindal: 'assets/jindal/conduit.webp' },
+    href: { anchor: '#/products/pipes/anchor-conduit', jindal: '#/products/pipes/jindal-conduit' } },
+  { name: 'Conduit Fittings', line: { all: 'Bends, couplers, tees, elbows, saddles and junction boxes.', anchor: 'Couplers, tees, elbows, saddles, bends and junction boxes.', jindal: 'Bends and couplers for every conduit size.' },
+    img: { all: 'assets/anchor/official-fittings.png', anchor: 'assets/anchor/official-fittings.png', jindal: 'assets/jindal/bends.webp' },
+    href: { anchor: '#/products/pipes/anchor-fittings', jindal: '#/products/pipes/jindal-fittings' } },
+  { name: 'Trunking, Casing & Capping', line: { all: 'Neat surface channels for cables and wiring.', anchor: 'PVC trunking with couplers, elbows and tees.', jindal: 'Casing and capping for neat surface wiring.' },
+    img: { all: 'assets/anchor/official-trunking.png', anchor: 'assets/anchor/official-trunking.png', jindal: 'assets/jindal/casing.webp' },
+    href: { anchor: '#/product/anc-trunking', jindal: '#/products/pipes/jindal-casing' } }
 ];
-function pipeCards() {
-  return `<div class="pcat-grid">${PIPE_CARDS.map(c => `<article class="pcat"><div class="pcat-img"><img src="${c.img}" alt="" loading="lazy"></div><div class="pcat-body"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p><div class="pcat-btns"><a class="btn btn-primary" href="${c.anchor}">Anchor</a><a class="btn btn-outline" href="${c.jindal}">Jindal</a></div></div></article>`).join('')}</div>
-  <div class="cat-dl-pair">${['anchor', 'jindal'].map(id => CATALOGUES[id] ? `<a class="btn btn-outline" href="${CATALOGUES[id].href}" target="_blank" rel="noopener">${esc(CATALOGUES[id].label)}</a>` : '').join('')}</div>`;
+function pipeCards(brandId) {
+  const k = brandId || 'all', pick = v => (v && typeof v === 'object') ? (v[k] || v.all) : v;
+  const btns = c => brandId ? `<a class="btn btn-primary" href="${c.href[brandId]}">View products</a>` : `<a class="btn btn-primary" href="${c.href.anchor}">Anchor</a><a class="btn btn-outline" href="${c.href.jindal}">Jindal</a>`;
+  const dl = (brandId ? [brandId] : ['anchor', 'jindal']).map(id => CATALOGUES[id] ? `<a class="btn btn-outline" href="${CATALOGUES[id].href}" target="_blank" rel="noopener">${esc(CATALOGUES[id].label)}</a>` : '').join('');
+  return `<div class="pcat-grid">${PIPE_CARDS.map(c => `<article class="pcat"><div class="pcat-img"><img src="${pick(c.img)}" alt="" loading="lazy"></div><div class="pcat-body"><h3>${esc(c.name)}</h3><p>${esc(pick(c.line))}</p><div class="pcat-btns">${btns(c)}</div></div></article>`).join('')}</div><div class="cat-dl-pair">${dl}</div>`;
 }
