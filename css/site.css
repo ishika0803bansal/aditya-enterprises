@@ -961,3 +961,8 @@ a,button{-webkit-tap-highlight-color:transparent}
 .sw.chip{flex-direction:row;width:auto;padding:9px 16px 9px 12px;border-radius:99px;gap:8px;font-size:13.5px}
 .sw.chip:hover{transform:none}
 .sw.chip.on{background:var(--navy);color:#fff}
+.cat-dl{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 22px;margin-bottom:20px;border:1px solid var(--cream-line);border-radius:16px;background:#fff}
+.cat-dl b{display:block;font:600 16px var(--sans);color:var(--navy)}
+.cat-dl span{font:400 14px var(--sans);color:var(--muted)}
+.pipe-head{align-items:center}
+.pipe-head .link-arrow+.link-arrow{margin-left:18px}

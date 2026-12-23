@@ -2,7 +2,7 @@
 import { catalog, query, category, brand, countBy, product, facet, watts, ccts, volts } from '../data.js';
 import { esc, icon, setMeta, productCard, bindAdd, reveal, recentStrip } from "../ui.js";
 import { track } from "../store.js";
-import { NAV_CATS, APPLICATIONS, catOfRoute } from '../content.js';
+import { NAV_CATS, APPLICATIONS, catOfRoute, CATALOGUES } from '../content.js';
 
 const PAGE = 24;
 
@@ -43,6 +43,7 @@ export async function render(root, { args, params }) {
     <a href="#/products/${cat.id}" data-sub="" class="${!state.sub ? 'on' : ''}">All <small>${baseList.length}</small></a>
     ${subs.map(s => `<a href="#/products/${cat.id}/${s[0]}" data-sub="${s[0]}" class="${state.sub === s[0] ? 'on' : ''}" ${subCounts[s[0]] ? '' : 'style="opacity:.55"'}>${esc(s[1])} <small>${subCounts[s[0]] || 0}</small></a>`).join('')}</div></div>` : ''}
   <section class="section" style="padding-top:12px"><div class="wrap">
+    ${isPipes && CATALOGUES[state.brand] ? catBar(CATALOGUES[state.brand]) : ''}
     <div class="toolbar"><div class="tb-row">
       <label class="field-search">${icon('search')}<span class="sr">Search this list</span><input id="f-q" type="search" placeholder="Search by name or model number" value="${esc(state.q)}" autocomplete="off"></label>
       ${!brandOnly && !isPipes && Object.keys(brandCounts).length > 1 ? `<select class="select" id="f-brand" aria-label="Filter by brand"><option value="">All brands</option>${brands.filter(b => brandCounts[b.id]).map(b => `<option value="${b.id}" ${state.brand === b.id ? 'selected' : ''}>${esc(b.name)} (${brandCounts[b.id]})</option>`).join('')}</select>` : ''}
@@ -71,7 +72,7 @@ export async function render(root, { args, params }) {
     }
     if (isPipes && !state.brand) {
       grid.style.display = 'block';
-      grid.innerHTML = brands.filter(b => ['anchor', 'jindal'].includes(b.id)).map(b => { const l = list.filter(p => p.brand === b.id); return l.length ? `<div class="pipe-sec"><div class="pipe-head"><h2>${esc(b.name)}</h2><a class="link-arrow" href="#/products/pipes?brand=${b.id}">View only ${esc(b.short || b.name)} ${icon('arrow')}</a></div><div class="pgrid">${l.map(productCard).join('')}</div></div>` : ''; }).join('');
+      grid.innerHTML = brands.filter(b => ['anchor', 'jindal'].includes(b.id)).map(b => { const l = list.filter(p => p.brand === b.id); return l.length ? `<div class="pipe-sec"><div class="pipe-head"><h2>${esc(b.name)}</h2>${CATALOGUES[b.id] ? `<a class="link-arrow" href="${CATALOGUES[b.id].href}" target="_blank" rel="noopener">${esc(CATALOGUES[b.id].label)} ${icon('arrow')}</a>` : ''}<a class="link-arrow" href="#/products/pipes?brand=${b.id}">View only ${esc(b.short || b.name)} ${icon('arrow')}</a></div><div class="pgrid">${l.map(productCard).join('')}</div></div>` : ''; }).join('');
       more.innerHTML = ''; return;
     }
     grid.style.display = '';
@@ -105,4 +106,8 @@ function usesSection(xc) {
 function rangeSection(xc) {
   return `<section class="section" style="padding-bottom:12px"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Explore our range</span><h2 style="font-size:clamp(28px,3.4vw,42px)">Popular in ${esc(xc.short || xc.name)}</h2></div></div>
       <div class="range-grid">${xc.range.map(([n, d, href, pid]) => { const p = product(pid); return `<a class="range" href="${href}"><span class="range-img">${p && p.images[0] ? `<img src="${esc(p.images[0])}" alt="" loading="lazy">` : ''}</span><b>${esc(n)}</b><small>${esc(d)}</small></a>`; }).join('')}</div></div></section>`;
+}
+
+function catBar(c) {
+  return `<div class="cat-dl"><div><b>Looking for something specific?</b><span>Download the full range with codes, sizes and grades.</span></div><a class="btn btn-primary" href="${c.href}" target="_blank" rel="noopener">${icon('arrow')} ${esc(c.label)}</a></div>`;
 }
