@@ -19,7 +19,7 @@ export async function render(root, { args, params }) {
   const state = { sub: subId || '', brand: brandOnly ? brandOnly.id : (isPipes ? pipeBrand : (params.brand || '')), q: params.q || '', sort: params.sort || "name", watt: "", cct: "", volt: "", shown: PAGE };
   const xc = cat ? catOfRoute(cat.id, subId) : null;
   const title = brandOnly ? brandOnly.name : xc ? xc.name : cat ? cat.name : 'All Products';
-  const blurb = brandOnly ? brandOnly.blurb : xc ? xc.line : cat ? cat.blurb : 'Six ranges from brands you trust. Pick a category, or search the full catalogue by name or model number.';
+  const blurb = brandOnly ? brandOnly.blurb : xc ? xc.line : cat ? cat.blurb : 'Four ranges from brands you trust. Pick a category, or search the full catalogue by name or model number.';
   setMeta(title, blurb);
   const baseList = query({ cat: cat?.id, brand: brandOnly?.id });
   const bannerImg = (xc && xc.img + '.webp') || (!cat && !brandOnly && 'assets/categories/cat-lighting.webp') ||(brandOnly && brandOnly.id === 'legrand' && 'assets/brand/legrand-family.webp') || (brandOnly && brandOnly.id === 'jindal' && 'assets/brand/jindal-hero.webp') || (brandOnly && brandOnly.id === 'panasonic' && 'assets/photos/spread.webp') || 'assets/photos/living.webp';
@@ -107,12 +107,12 @@ function usesSection(xc) {
 }
 function pipeWhy() {
   const items = [
-    ['Safe wiring', 'Rigid PVC conduit shields cables from moisture, impact and abrasion, and is flame-retardant and non-conducting.'],
-    ['Built to last', 'Corrosion-free and UV-stable grades give decades of service inside walls, ceilings and exposed runs.'],
+    ['Safe wiring', 'Rigid PVC conduit protects cables from moisture, impact and abrasion, and PVC does not conduct electricity.'],
+    ['Built to last', 'PVC does not rust or corrode, so it holds up inside walls, ceilings and surface runs.'],
     ['Easy to install', 'Light, easy to cut and bend, with matching boxes, bends and couplers for neat, quick site work.'],
     ['Easy to maintain', 'Cables can be drawn, replaced or added later without breaking walls, so upgrades stay simple.']
   ];
-  return `<section class="section pipe-nest"><div class="wrap" style="padding:0"><div class="section-head"><div><span class="eyebrow">Why PVC conduit</span><h2 style="font-size:clamp(28px,3.4vw,42px)">Wiring that stays safe for decades</h2></div></div>
+  return `<section class="section pipe-nest"><div class="wrap" style="padding:0"><div class="section-head"><div><span class="eyebrow">Why PVC conduit</span><h2 style="font-size:clamp(28px,3.4vw,42px)">Neat, protected wiring behind every wall</h2></div></div>
       <div class="pillars pillars-4">${items.map(([t, d]) => `<article class="pillar"><h4>${esc(t)}</h4><p>${esc(d)}</p></article>`).join('')}</div></div></section>`;
 }
 function rangeSection(xc) {

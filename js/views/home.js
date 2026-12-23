@@ -32,7 +32,7 @@ export async function render(root) {
   <section class="trust-bar" aria-label="Our track record"><div class="wrap"><div class="tb-item"><b>100+</b><span>retail counters supplied</span></div><i aria-hidden="true"></i><div class="tb-item"><b>30+</b><span>projects completed</span></div></div></section>
 
   <section class="section"><div class="wrap">
-    <div class="section-head reveal"><div><span class="eyebrow">Our Products</span><h2>Everything for the build,<br>from wall to ceiling.</h2></div><p>Six ranges from brands you already trust, all available from our Belanganj store with one consolidated quotation.</p></div>
+    <div class="section-head reveal"><div><span class="eyebrow">Our Products</span><h2>Everything for the build,<br>from wall to ceiling.</h2></div><p>Four ranges from brands you already trust, all available from our Belanganj store with one consolidated quotation.</p></div>
     <div class="xcat-grid">${NAV_CATS.map((c, i) => `<a class="xcat reveal" href="${c.link}" style="transition-delay:${(i % 3) * 70}ms">
       <span class="xcat-img"><img src="${c.img}-sm.webp" alt="" loading="lazy" width="800" height="450"></span>
       <span class="xcat-body"><span class="xcat-num">0${i + 1}</span><b>${esc(c.name)}</b><span class="xcat-line">${esc(c.line)}</span>

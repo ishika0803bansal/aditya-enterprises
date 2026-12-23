@@ -14,7 +14,7 @@ const STEPS = [
 ];
 const PILLARS = [
   ['handshake', 'Authorised distribution', 'We work directly with Panasonic, Anchor, Legrand and Jindal Poly Tubes.'],
-  ['shield', 'Genuine products', 'Every item is listed with its model number so you can specify exactly what you need.'],
+  ['shield', 'Genuine products', 'Products are listed with their model numbers so you can specify exactly what you need.'],
   ['layers', 'One place for the whole job', 'Lighting, switches, protection and conduit, so one order covers it all.'],
   ['users', 'Built for trade and homes', 'Contractors, architects and homeowners deal with the same attentive team.']
 ];
@@ -29,7 +29,7 @@ export async function render(root) {
       <p class="lead" style="margin-top:18px">Aditya Enterprises is an <b>authorised distributor</b> of Panasonic Lighting, Legrand Switches, MCB and Distribution Boxes, Anchor Conduit Pipe and Jindal Casing and Conduit. From our base in Belanganj, Agra, we bring trusted brands and a wide range of electrical solutions together under one roof.</p>
       <p class="lead" style="margin-top:14px">Our range covers the full electrical job: Panasonic LED lighting for homes, offices and outdoor spaces; Legrand modular switches and sockets, MCBs, RCCBs and distribution boxes for safe, reliable power; and Anchor and Jindal conduit pipes, casing and capping for neat, protected wiring.</p>
       <p class="lead" style="margin-top:14px">We work with homeowners, architects, interior designers, builders, electrical contractors and retailers, helping each of them choose the right product, model and quantity for the requirement, whether it is a single room or a complete project.</p>
-      <p class="lead" style="margin-top:14px">We believe in genuine products, dependable service and honest guidance. Every item is listed with its model number, so you can specify exactly what you need, and our team is on hand to help with selection, availability and bulk requirements.</p>
+      <p class="lead" style="margin-top:14px">We believe in genuine products, dependable service and honest guidance. Products are listed with their model numbers, so you can specify exactly what you need, and our team is on hand to help with selection, availability and bulk requirements.</p>
       <p class="lead" style="margin-top:14px">Explore the collection, build your list, and connect with us for one consolidated quotation tailored to your project.</p>
       <p style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="#/products">Explore products</a><a class="btn btn-outline" href="#/gallery">See the gallery</a></p></div></div></section>
 
