@@ -944,3 +944,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .proj small{display:block;color:var(--muted);margin:10px 0 4px}.proj h3{margin:0 0 8px}.proj p{color:var(--muted);margin:0 0 16px}
 .proj-links{display:flex;gap:18px;flex-wrap:wrap}
 .send-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.send-row .btn{flex:1 1 180px}
+.subnav .subnav-2{padding-top:0;padding-bottom:12px}
+.pipe-sec{margin-bottom:56px}
+.pipe-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--navy)}
+.pipe-head h2{font-size:clamp(24px,2.6vw,34px)}
