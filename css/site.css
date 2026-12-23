@@ -993,3 +993,10 @@ a,button{-webkit-tap-highlight-color:transparent}
 /* nested sections on the pipes page line up with the cards above */
 .pipe-nest>.wrap{width:100%;margin:0}
 @media(max-width:560px){.pcat-explore{padding:24px 20px}.pcat-explore-btns{width:100%}.pcat-explore-btns .btn{width:100%;justify-content:center;white-space:normal;text-align:center}}
+.ftr-contact .fc-g{margin-top:18px}
+.ftr-contact h4+.fc-g{margin-top:0}
+.ftr-contact small{display:block;margin-bottom:6px;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ftr-contact p{font-size:15px;line-height:1.55}
+.ftr-contact ul{display:grid;gap:4px;font-size:15px}
+.ftr-contact p{margin:0}
+.ftr-contact li{padding:2px 0}
