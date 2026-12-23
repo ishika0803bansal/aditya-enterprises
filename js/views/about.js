@@ -44,7 +44,7 @@ export async function render(root) {
   <section class="section" style="padding-top:0"><div class="wrap"><div class="section-head reveal"><div><span class="eyebrow">What we stand for</span><h2>Why customers choose us</h2></div></div>
     <div class="pillars pillars-4">${PILLARS.map((p, i) => `<article class="pillar reveal" style="transition-delay:${(i % 4) * 60}ms">${icon(p[0])}<h4>${p[1]}</h4><p>${p[2]}</p></article>`).join('')}</div></div></section>
 
-  <section class="section" style="padding-top:0"><div class="wrap"><div class="cta-band reveal"><div><h2>Visit us or send your list</h2><p style="margin-top:12px">${B.address}<br>${B.hours}</p></div>
+  <section class="section" style="padding-top:0"><div class="wrap"><div class="cta-band reveal"><div><h2>Visit us or send your list</h2><p style="margin-top:12px">${B.address}<br>Opening hours: ${B.hours}</p></div>
     <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-gold" href="#/quote">Request a quote</a><a class="btn btn-ghost-light" href="#/contact">Contact us</a></div></div></div></section>`;
   reveal(root);
 }
