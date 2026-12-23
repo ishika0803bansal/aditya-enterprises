@@ -20,16 +20,17 @@ const PILLARS = [
 ];
 
 export async function render(root) {
-  setMeta('About Us', 'Aditya Enterprises is an authorised distributor of Panasonic Lighting, Anchor by Panasonic, Legrand and Jindal Poly Tubes, serving homes, commercial spaces and infrastructure projects from Agra.');
+  setMeta('About Us', 'Aditya Enterprises is an authorised distributor of Panasonic Lighting, Legrand Switches, MCB and Distribution Boxes, Anchor Conduit Pipe and Jindal Casing and Conduit, serving Agra from Belanganj.');
   root.innerHTML = `
   <section class="banner"><img class="bg" src="assets/categories/cat-lighting.webp" alt=""><div class="wrap"><nav class="crumbs"><a href="#/">Home</a><span>About Us</span></nav><h1>About Aditya Enterprises</h1><p>Authorised distributors of lighting, switches, protection and conduit, serving Agra from Belanganj.</p></div></section>
 
   <section class="section"><div class="wrap about-split"><div class="about-img reveal"><img src="assets/spaces/space-living.webp" alt="A warmly lit living room with a crystal chandelier, cove lighting and a modular switch plate" loading="lazy"></div>
     <div class="reveal"><span class="eyebrow">About Aditya Enterprises</span><h2>Bringing trusted electrical brands and solutions together.</h2>
-      <p class="lead" style="margin-top:18px">Aditya Enterprises is an authorised distributor of Panasonic Lighting, Anchor by Panasonic, Legrand and Jindal Poly Tubes. We bring together a diverse range of electrical products and solutions to meet the needs of modern homes, commercial spaces and infrastructure projects.</p>
-      <p class="lead" style="margin-top:14px">From lighting and switches to electrical accessories and conduit systems, we work with homeowners, architects, builders, contractors and retailers to help them find the right products for every requirement.</p>
-      <p class="lead" style="margin-top:14px">We believe in offering genuine products, dependable service and straightforward guidance. Whether you're planning a home renovation, working on a new project or sourcing materials in bulk, we're here to make the process simpler.</p>
-      <p class="lead" style="margin-top:14px">Explore our product collection, discover solutions across trusted brands and connect with us for a consolidated quotation tailored to your requirements.</p>
+      <p class="lead" style="margin-top:18px">Aditya Enterprises is an <b>authorised distributor</b> of Panasonic Lighting, Legrand Switches, MCB and Distribution Boxes, Anchor Conduit Pipe and Jindal Casing and Conduit. From our base in Belanganj, Agra, we bring trusted brands and a wide range of electrical solutions together under one roof.</p>
+      <p class="lead" style="margin-top:14px">Our range covers the full electrical job: Panasonic LED lighting for homes, offices and outdoor spaces; Legrand modular switches and sockets, MCBs, RCCBs and distribution boxes for safe, reliable power; and Anchor and Jindal conduit pipes, casing and capping for neat, protected wiring.</p>
+      <p class="lead" style="margin-top:14px">We work with homeowners, architects, interior designers, builders, electrical contractors and retailers, helping each of them choose the right product, model and quantity for the requirement, whether it is a single room or a complete project.</p>
+      <p class="lead" style="margin-top:14px">We believe in genuine products, dependable service and honest guidance. Every item is listed with its model number, so you can specify exactly what you need, and our team is on hand to help with selection, availability and bulk requirements.</p>
+      <p class="lead" style="margin-top:14px">Explore the collection, build your list, and connect with us for one consolidated quotation tailored to your project.</p>
       <p style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="#/products">Explore products</a><a class="btn btn-outline" href="#/gallery">See the gallery</a></p></div></div></section>
 
   <section class="section" style="padding-top:0"><div class="wrap"><div class="trust-stats reveal"><div><b>100+</b><span>retail counters supplied</span></div><div><b>30+</b><span>projects completed</span></div></div></div></section>
