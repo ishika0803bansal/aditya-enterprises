@@ -176,3 +176,9 @@ export const SWITCH_RANGES = [
   { id: 'allzy', family: 'Allzy', img: R + 'allzy-hero.jpg', line: 'Everyday modular switches, sockets and USB chargers.',
     pdf: 'assets/catalogues/legrand-allzy-catalogue.pdf', galleryTitle: 'In the range', gallery: [['Allzy', 'allzy-2'], ['Allzy', 'allzy-3'], ['Allzy', 'allzy-4']] }
 ];
+
+/* Switches landing: complete boards, fitted and on the wall. */
+export const SWITCH_BOARDS = [
+  { img: 'assets/switches/board-white.jpg', title: 'White board', line: 'Three switches, a light dimmer and a power socket on one plate.' },
+  { img: 'assets/switches/board-grey.jpg', title: 'Grey board with USB', line: 'Four switches, a power socket and a USB Type-A and Type-C charger.' }
+];
