@@ -153,3 +153,26 @@ export const CAT_CATALOGUES = {
     { label: 'DPX3 Moulded Case Circuit Breakers', href: 'assets/catalogues/legrand-dpx3-catalogue.pdf' }
   ]
 };
+
+/* Switches landing: one card per Legrand series, shown as a complete fitted plate (official Legrand photos).
+   A range page filters the catalogue by family and shows its plate finishes. */
+const R = 'assets/legrand/ranges/';
+export const SWITCH_RANGES = [
+  { id: 'arteor-advance', family: 'Arteor Advance', img: R + 'aa-hero.jpg', line: 'Floating-rocker design in Classic, Decor, Statement and Elite plates.',
+    pdf: 'assets/catalogues/legrand-arteor-advance-catalogue.pdf', galleryTitle: 'Plate finishes',
+    gallery: [['Classic', 'aa-classic-1'], ['Classic', 'aa-classic-2'], ['Classic', 'aa-classic-3'], ['Decor', 'aa-decor-1'], ['Decor', 'aa-decor-2'], ['Decor', 'aa-decor-3'], ['Statement', 'aa-statement-1'], ['Statement', 'aa-statement-2'], ['Elite Classic', 'aa-elite-classic-1'], ['Elite Classic', 'aa-elite-classic-2'], ['Elite Classic', 'aa-elite-classic-3'], ['Elite Decor', 'aa-elite-decor-1'], ['Elite Decor', 'aa-elite-decor-2'], ['Elite Decor', 'aa-elite-decor-3'], ['Elite Solid Aluminium', 'aa-elite-aluminium'], ['Elite Midnight Blue', 'aa-elite-midnight-blue']] },
+  { id: 'living-now', family: 'Living Now', img: R + 'livingnow-hero.jpg', line: 'Slim, flat plates in 15 cover finishes, with smart-home options.',
+    galleryTitle: 'Cover plate finishes',
+    gallery: ['Aura', 'Black', 'Copper', 'Gold', 'Moon', 'Night', 'Oak', 'Optic', 'Pixel', 'Sand', 'Sky', 'Space', 'Steel', 'Walnut', 'White'].map(n => [n, 'ln-' + n.toLowerCase()]) },
+  { id: 'arteor', family: 'Arteor', img: R + 'arteor-hero.jpg', line: 'Square plates in a wide choice of colours and finishes.',
+    pdf: 'assets/catalogues/legrand-arteor-catalogue.pdf', galleryTitle: 'In the range',
+    gallery: [['Arteor', 'arteor-2'], ['Arteor', 'arteor-3'], ['Arteor', 'arteor-4'], ['Arteor', 'arteor-5']] },
+  { id: 'myrius', family: 'Myrius', img: R + 'myrius-hero.jpg', line: 'Designer plates, including anti-bacterial options.',
+    galleryTitle: 'In the range', gallery: [['Myrius', 'myrius-2']] },
+  { id: 'mylinc', family: 'Mylinc', img: R + 'mylinc-hero.jpg', line: 'Modern plates, including wood and metal-look finishes.',
+    galleryTitle: 'Plate finishes', gallery: [['Brushed Platinum', 'mylinc-brushed-platinum'], ['Rustic Walnut', 'mylinc-rustic-walnut'], ['Urban', 'mylinc-urban'], ['White', 'mylinc-white']] },
+  { id: 'lyncus', family: 'Lyncus', img: R + 'lyncus-hero.jpg', line: 'Silent, minimalist switches for everyday homes.',
+    pdf: 'assets/catalogues/legrand-lyncus-catalogue.pdf', galleryTitle: 'In the range', gallery: [['Lyncus', 'lyncus-2'], ['Lyncus', 'lyncus-3']] },
+  { id: 'allzy', family: 'Allzy', img: R + 'allzy-hero.jpg', line: 'Everyday modular switches, sockets and USB chargers.',
+    pdf: 'assets/catalogues/legrand-allzy-catalogue.pdf', galleryTitle: 'In the range', gallery: [['Allzy', 'allzy-2'], ['Allzy', 'allzy-3'], ['Allzy', 'allzy-4']] }
+];

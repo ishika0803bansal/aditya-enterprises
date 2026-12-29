@@ -22,11 +22,12 @@ export const category = id => db.catMap.get(id);
 export const brand = id => db.brandMap.get(id);
 export const subName = (cat, sub) => (db.catMap.get(cat)?.subs.find(s => s[0] === sub) || [])[1] || '';
 
-export function query({ cat, sub, brand: b, q, sort, watt, cct, volt } = {}) {
+export function query({ cat, sub, brand: b, family, q, sort, watt, cct, volt } = {}) {
   let list = db.products;
   if (cat) list = list.filter(p => p.cat === cat);
   if (sub) list = list.filter(p => p.sub === sub);
   if (b) list = list.filter(p => p.brand === b);
+  if (family) list = list.filter(p => p.family === family);
   if (watt) list = list.filter(p => watts(p).includes(watt));
   if (cct) list = list.filter(p => ccts(p).includes(cct));
   if (volt) list = list.filter(p => volts(p).includes(volt));

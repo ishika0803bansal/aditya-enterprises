@@ -2,7 +2,7 @@
 import { catalog, query, category, brand, countBy, product, facet, watts, ccts, volts } from '../data.js';
 import { esc, icon, setMeta, productCard, bindAdd, reveal, recentStrip } from "../ui.js";
 import { track } from "../store.js";
-import { NAV_CATS, APPLICATIONS, catOfRoute, CATALOGUES, CAT_CATALOGUES } from '../content.js';
+import { NAV_CATS, APPLICATIONS, catOfRoute, CATALOGUES, CAT_CATALOGUES, SWITCH_RANGES } from '../content.js';
 
 const PAGE = 24;
 
@@ -18,10 +18,14 @@ export async function render(root, { args, params }) {
   const pipeBrand = isPipes ? (subId ? (subId.startsWith('anchor-') ? 'anchor' : 'jindal') : (params.brand || '')) : '';
   const state = { sub: subId || '', brand: brandOnly ? brandOnly.id : (isPipes ? pipeBrand : (params.brand || '')), q: params.q || '', sort: params.sort || "name", watt: "", cct: "", volt: "", shown: PAGE };
   const xc = cat ? catOfRoute(cat.id, subId) : null;
-  const title = brandOnly ? brandOnly.name : xc ? xc.name : cat ? cat.name : 'All Products';
-  const blurb = brandOnly ? brandOnly.blurb : xc ? xc.line : cat ? cat.blurb : 'Four ranges from brands you trust. Pick a category, or search the full catalogue by name or model number.';
+  const isSwitches = cat?.id === 'switches';
+  const range = isSwitches ? SWITCH_RANGES.find(r => r.id === params.range) || null : null;
+  const swLanding = isSwitches && !subId && !range;
+  const rq = range ? `?range=${range.id}` : '';
+  const title = range ? `Legrand ${range.family}` : brandOnly ? brandOnly.name : xc ? xc.name : cat ? cat.name : 'All Products';
+  const blurb = range ? range.line : brandOnly ? brandOnly.blurb : xc ? xc.line : cat ? cat.blurb : 'Four ranges from brands you trust. Pick a category, or search the full catalogue by name or model number.';
   setMeta(title, blurb);
-  const baseList = query({ cat: cat?.id, brand: brandOnly?.id });
+  const baseList = query({ cat: cat?.id, brand: brandOnly?.id, family: range?.family });
   const bannerImg = (xc && xc.img + '.webp') || (!cat && !brandOnly && 'assets/categories/cat-lighting.webp') ||(brandOnly && brandOnly.id === 'legrand' && 'assets/brand/legrand-family.webp') || (brandOnly && brandOnly.id === 'jindal' && 'assets/brand/jindal-hero.webp') || (brandOnly && brandOnly.id === 'panasonic' && 'assets/photos/spread.webp') || 'assets/photos/living.webp';
   const subs = cat ? cat.subs : [];
   const subCounts = countBy(baseList, 'sub');
@@ -29,19 +33,20 @@ export async function render(root, { args, params }) {
 
   root.innerHTML = `
   <section class="banner"><img class="bg" src="${bannerImg}" alt=""><div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><span><a href="#/products">Products</a></span>${cat ? `<span>${esc(cat.name)}</span>` : ''}${brandOnly ? `<span>${esc(brandOnly.short)}</span>` : ''}</nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><span><a href="#/products">Products</a></span>${cat ? (range ? `<span><a href="#/products/${cat.id}">${esc(cat.name)}</a></span><span>${esc(range.family)}</span>` : `<span>${esc(cat.name)}</span>`) : ''}${brandOnly ? `<span>${esc(brandOnly.short)}</span>` : ''}</nav>
     <h1>${esc(title)}</h1><p>${esc(blurb)}</p>${xc ? `<span class="banner-brand">${esc(xc.brands)}</span>` : ''}</div></section>
   ${!cat && !brandOnly ? `<section class="section" style="padding-bottom:20px"><div class="wrap"><div class="xcat-grid compact">${NAV_CATS.map(c => `<a class="xcat" href="${c.link}"><span class="xcat-img"><img src="${c.img}-sm.webp" alt="" loading="lazy"></span><span class="xcat-body"><b>${esc(c.name)}</b><span class="xcat-brand">${esc(c.brands)}</span></span></a>`).join('')}</div>
     <div class="apps-guide"><div><span class="eyebrow">Where it's used</span><h2 style="font-size:clamp(26px,3vw,38px)">A complete electrical, lighting and building-solutions distributor.</h2></div>
       <dl>${APPLICATIONS.map(([p, w, href]) => `<a href="${href}"><dt>${esc(p)}</dt><dd>${esc(w)}</dd>${icon('arrow')}</a>`).join('')}</dl></div></div></section>` : ''}
-  ${xc ? `<section class="cat-intro"><div class="wrap"><span class="ci-label">What we supply</span><ul>${xc.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></section>
-    ${xc.range && !isPipes && !(subId && xc.id === 'lighting') ? `<section class="section" style="padding-bottom:12px"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Explore our range</span><h2 style="font-size:clamp(28px,3.4vw,42px)">Popular in ${esc(xc.short || xc.name)}</h2></div></div>
+  ${xc && !range ? `<section class="cat-intro"><div class="wrap"><span class="ci-label">What we supply</span><ul>${xc.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></section>
+    ${xc.range && !isPipes && !isSwitches && !(subId && xc.id === 'lighting') ? `<section class="section" style="padding-bottom:12px"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Explore our range</span><h2 style="font-size:clamp(28px,3.4vw,42px)">Popular in ${esc(xc.short || xc.name)}</h2></div></div>
       <div class="range-grid">${xc.range.map(([n, d, href, pid]) => { const p = product(pid); return `<a class="range" href="${href}"><span class="range-img">${p && p.images[0] ? `<img src="${esc(p.images[0])}" alt="" loading="lazy">` : ''}</span><b>${esc(n)}</b><small>${esc(d)}</small></a>`; }).join('')}</div></div></section>` : ''}
     ${xc.uses && !isPipes ? `<section class="section" style="padding-bottom:12px"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Where it goes</span><h2 style="font-size:clamp(28px,3.4vw,42px)">Where our conduit goes</h2></div><p>Conduit is what keeps wiring safe and serviceable for decades. Here's where contractors use it.</p></div>
       <div class="uses-grid">${xc.uses.map(([t, list, pid], i) => `<article class="use"><span class="use-n">${String.fromCharCode(65 + i)}</span><h3>${esc(t)}</h3><ul>${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div></div></section>` : ''}` : ''}
+  ${swLanding ? rangeCards() : range && !subId ? rangeHero(range, baseList.length) : ''}
   ${isPipes ? (subId ? pipesNav(cat, state.brand, state.sub, subCounts, baseList, brands) : "") : subs.length ?`<div class="subnav"><div class="wrap" id="subnav">
-    <a href="#/products/${cat.id}" data-sub="" class="${!state.sub ? 'on' : ''}">All <small>${baseList.length}</small></a>
-    ${subs.map(s => `<a href="#/products/${cat.id}/${s[0]}" data-sub="${s[0]}" class="${state.sub === s[0] ? 'on' : ''}" ${subCounts[s[0]] ? '' : 'style="opacity:.55"'}>${esc(s[1])} <small>${subCounts[s[0]] || 0}</small></a>`).join('')}</div></div>` : ''}
+    ${swLanding ? `<span class="subnav-label">Or browse by type</span>` : `<a href="#/products/${cat.id}${rq}" data-sub="" class="${!state.sub ? 'on' : ''}">${range ? 'All ' + esc(range.family) : 'All'} <small>${baseList.length}</small></a>`}
+    ${subs.filter(s => !range || subCounts[s[0]]).map(s => `<a href="#/products/${cat.id}/${s[0]}${rq}" data-sub="${s[0]}" class="${state.sub === s[0] ? 'on' : ''}" ${subCounts[s[0]] ? '' : 'style="opacity:.55"'}>${esc(s[1])} <small>${subCounts[s[0]] || 0}</small></a>`).join('')}</div></div>` : ''}
   <section class="section" style="padding-top:12px"><div class="wrap">
     ${isPipes && state.sub && CATALOGUES[state.brand] ? catBar(CATALOGUES[state.brand]) : ''}
     <div class="toolbar" ${isPipes && !subId ? 'style="display:none"' : ''}><div class="tb-row">
@@ -62,9 +67,12 @@ export async function render(root, { args, params }) {
 
   const grid = root.querySelector('#grid'), count = root.querySelector('#count'), more = root.querySelector('#more');
   function draw() {
-    const list = query({ cat: cat?.id, sub: state.sub, brand: state.brand, q: state.q, sort: state.sort, watt: state.watt, cct: state.cct, volt: state.volt });
+    if (swLanding && !state.q) { count.textContent = ''; grid.innerHTML = ''; more.innerHTML = ''; return; }
+    const list = query({ cat: cat?.id, sub: state.sub, brand: state.brand, family: range?.family, q: state.q, sort: state.sort, watt: state.watt, cct: state.cct, volt: state.volt });
+    const rk = p => p.sub !== 'plates' ? 1 : /blanking/i.test(p.name) ? 2 : 0;
+    if (range && state.sort === 'name') list.sort((a, c) => rk(a) - rk(c));
     const subLabel = state.sub && cat ? cat.subs.find(s => s[0] === state.sub)?.[1] : '';
-    count.textContent = `${list.length} ${list.length === 1 ? 'product' : 'products'}${subLabel ? ' in ' + subLabel : ''}${state.q ? ` matching “${state.q}”` : ''}`;
+    count.textContent = `${list.length} ${list.length === 1 ? 'product' : 'products'}${range ? ' in ' + range.family : ''}${subLabel ? ' · ' + subLabel : ''}${state.q ? ` matching “${state.q}”` : ''}`;
     if (!list.length) {
       const soon = cat && !baseList.length;
       grid.style.display = 'block';
@@ -147,4 +155,18 @@ function pipeCards(brandId) {
 }
 function catalogueBlock(list) {
   return `<div class="pcat-explore cat-pdfs"><div><span class="eyebrow">Download catalogues</span><h2>Browse the full range</h2><p>Download the catalogue for every code, size and finish in each series.</p></div><div class="pcat-explore-btns">${list.map(c => `<a class="btn btn-primary" href="${c.href}" target="_blank" rel="noopener">${esc(c.label)} (PDF)</a>`).join('')}</div></div>`;
+}
+
+/* Switches landing: each Legrand series as a complete fitted plate. */
+function rangeCards() {
+  return `<section class="section" style="padding-bottom:12px"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Legrand switch ranges</span><h2 style="font-size:clamp(28px,3.4vw,42px)">Choose your switch range</h2></div><p>Pick a range to see its plates, finishes and every switch and socket in it.</p></div>
+    <div class="rng-grid">${SWITCH_RANGES.map(r => { const n = query({ cat: 'switches', family: r.family }).length; return `<a class="rng" href="#/products/switches?range=${r.id}"><span class="rng-img"><img src="${r.img}" alt="Legrand ${esc(r.family)} switch plate" loading="lazy"></span><span class="rng-body"><b>${esc(r.family)}</b><small>${esc(r.line)}</small><span class="rng-meta">${n} products ${icon('arrow')}</span></span></a>`; }).join('')}
+      <a class="rng rng-help" href="#/contact"><span class="rng-body"><span class="eyebrow">Need help choosing?</span><b>Tell us the room, we'll suggest the range</b><small>Share the colour and finish you like, and we'll suggest matching plates.</small><span class="rng-meta">Talk to us ${icon('arrow')}</span></span></a></div></div></section>`;
+}
+function rangeHero(r, n) {
+  return `<section class="section" style="padding-bottom:12px"><div class="wrap"><div class="rng-top"><div class="rng-top-img"><img src="${r.img}" alt="Legrand ${esc(r.family)} switch plate"></div>
+    <div class="rng-top-txt"><span class="eyebrow">Legrand range</span><h2>${esc(r.family)}</h2><p>${esc(r.line)}</p><p class="rng-n">${n} products: plates, switches, sockets and more, listed below.</p>
+      <div class="rng-btns">${r.pdf ? `<a class="btn btn-primary" href="${r.pdf}" target="_blank" rel="noopener">Download ${esc(r.family)} catalogue (PDF)</a>` : ''}<a class="btn btn-outline" href="#/products/switches">All switch ranges</a></div></div></div>
+    <h3 class="rng-gal-h">${esc(r.galleryTitle)}</h3>
+    <div class="rng-gal">${r.gallery.map(([label, f]) => `<figure><img src="assets/legrand/ranges/${f}.jpg" alt="${esc(r.family)} ${esc(label)}" loading="lazy"><figcaption>${esc(label)}</figcaption></figure>`).join('')}</div></div></section>`;
 }
