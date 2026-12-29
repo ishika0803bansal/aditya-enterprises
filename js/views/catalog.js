@@ -3,7 +3,7 @@ import { catalog, query, category, brand, countBy, product, facet, watts, ccts, 
 import { esc, icon, setMeta, productCard, bindAdd, reveal, recentStrip } from "../ui.js";
 import { track } from "../store.js";
 import { BUSINESS as B } from '../config.js';
-import { NAV_CATS, APPLICATIONS, catOfRoute, CATALOGUES, CAT_CATALOGUES, SWITCH_RANGES, SWITCH_BOARDS } from '../content.js';
+import { NAV_CATS, APPLICATIONS, catOfRoute, CATALOGUES, CAT_CATALOGUES, SWITCH_RANGES } from '../content.js';
 
 const PAGE = 24;
 
@@ -38,7 +38,7 @@ export async function render(root, { args, params }) {
   if (isSwitches) {
     root.innerHTML = bannerHtml + (range
       ? rangeHero(range) + platesSection(range, baseList) + buildOwn(range)
-      : boardsShowcase() + rangeCards() + `<section class="section" style="padding-top:0"><div class="wrap">${catalogueBlock(CAT_CATALOGUES.switches, true)}</div></section>`)
+      : rangeCards() + `<section class="section" style="padding-top:0"><div class="wrap">${catalogueBlock(CAT_CATALOGUES.switches, true)}</div></section>`)
       + `<section class="section" style="padding-top:0"><div class="wrap">${ctaBand()}</div></section>`;
     reveal(root); return;
   }
@@ -212,9 +212,4 @@ function platesSection(r, list) {
 function buildOwn(r) {
   return `<section class="section" style="padding-top:12px"><div class="wrap"><div class="pcat-explore cat-pdfs"><div><span class="eyebrow">Build your own board</span><h2>Choose single switches and sockets</h2><p>Every ${esc(r.family)} switch, socket, regulator and USB charger is in the catalogue. Pick your modules, send us the list, and we will put the board together for you.</p></div>
     <div class="pcat-explore-btns">${dlBtn(r)}<a class="btn btn-outline" href="${waLink(`Hello Aditya Enterprises, I would like a Legrand ${r.family} switch board. My list:`)}" target="_blank" rel="noopener">Send us your list</a></div></div></div></section>`;
-}
-/* Complete boards as they look on the wall: what buyers actually pick. */
-function boardsShowcase() {
-  return `<section class="section" style="padding-bottom:0"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Complete switch boards</span><h2 style="font-size:clamp(28px,3.4vw,42px)">Popular switch boards</h2></div><p>Switches, dimmers, sockets and USB chargers on one plate, in the colour you choose. Tell us what each wall needs and we will make up the board.</p></div>
-    <div class="board-grid">${SWITCH_BOARDS.map(b => `<figure class="board"><img src="${b.img}" alt="${esc(b.title)}: ${esc(b.line)}" loading="lazy"><figcaption><b>${esc(b.title)}</b><span>${esc(b.line)}</span></figcaption></figure>`).join('')}</div></div></section>`;
 }
