@@ -1,6 +1,6 @@
 import { BUSINESS as B } from '../config.js';
 import { enquiries } from '../store.js';
-import { esc, icon, setMeta, toast } from '../ui.js';
+import { esc, icon, setMeta } from '../ui.js';
 
 export async function render(root) {
   setMeta('Contact Us', 'Contact Aditya Enterprises, Belanganj, Agra. Call, WhatsApp or email us.');

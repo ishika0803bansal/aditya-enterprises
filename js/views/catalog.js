@@ -48,8 +48,8 @@ export async function render(root, { args, params }) {
   ${!cat && !brandOnly ? `<section class="section" style="padding-bottom:20px"><div class="wrap"><div class="xcat-grid compact">${NAV_CATS.map(c => `<a class="xcat" href="${c.link}"><span class="xcat-img"><img src="${c.img}-sm.webp" alt="" loading="lazy"></span><span class="xcat-body"><b>${esc(c.name)}</b><span class="xcat-brand">${esc(c.brands)}</span></span></a>`).join('')}</div>
     <div class="apps-guide"><div><span class="eyebrow">Where it's used</span><h2 style="font-size:clamp(26px,3vw,38px)">A complete electrical, lighting and building-solutions distributor.</h2></div>
       <dl>${APPLICATIONS.map(([p, w, href]) => `<a href="${href}"><dt>${esc(p)}</dt><dd>${esc(w)}</dd>${icon('arrow')}</a>`).join('')}</dl></div></div></section>` : ''}
-  ${xc && !range ? `<section class="cat-intro"><div class="wrap"><span class="ci-label">What we supply</span><ul>${xc.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></section>
-    ${xc.range && !isPipes && !isSwitches && !(subId && xc.id === 'lighting') ? `<section class="section" style="padding-bottom:12px"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Explore our range</span><h2 style="font-size:clamp(28px,3.4vw,42px)">Popular in ${esc(xc.short || xc.name)}</h2></div></div>
+  ${xc ? `<section class="cat-intro"><div class="wrap"><span class="ci-label">What we supply</span><ul>${xc.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></section>
+    ${xc.range && !isPipes && !(subId && xc.id === 'lighting') ? `<section class="section" style="padding-bottom:12px"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Explore our range</span><h2 style="font-size:clamp(28px,3.4vw,42px)">Popular in ${esc(xc.short || xc.name)}</h2></div></div>
       <div class="range-grid">${xc.range.map(([n, d, href, pid]) => { const p = product(pid); return `<a class="range" href="${href}"><span class="range-img">${p && p.images[0] ? `<img src="${esc(p.images[0])}" alt="" loading="lazy">` : ''}</span><b>${esc(n)}</b><small>${esc(d)}</small></a>`; }).join('')}</div></div></section>` : ''}
     ${xc.uses && !isPipes ? `<section class="section" style="padding-bottom:12px"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Where it goes</span><h2 style="font-size:clamp(28px,3.4vw,42px)">Where our conduit goes</h2></div><p>Conduit is what keeps wiring safe and serviceable for decades. Here's where contractors use it.</p></div>
       <div class="uses-grid">${xc.uses.map(([t, list, pid], i) => `<article class="use"><span class="use-n">${String.fromCharCode(65 + i)}</span><h3>${esc(t)}</h3><ul>${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div></div></section>` : ''}` : ''}
@@ -76,7 +76,7 @@ export async function render(root, { args, params }) {
 
   const grid = root.querySelector('#grid'), count = root.querySelector('#count'), more = root.querySelector('#more');
   function draw() {
-    const list = query({ cat: cat?.id, sub: state.sub, brand: state.brand, family: range?.family, q: state.q, sort: state.sort, watt: state.watt, cct: state.cct, volt: state.volt });
+    const list = query({ cat: cat?.id, sub: state.sub, brand: state.brand, q: state.q, sort: state.sort, watt: state.watt, cct: state.cct, volt: state.volt });
     const subLabel = state.sub && cat ? cat.subs.find(s => s[0] === state.sub)?.[1] : '';
     count.textContent = `${list.length} ${list.length === 1 ? 'product' : 'products'}${subLabel ? ' in ' + subLabel : ''}${state.q ? ` matching “${state.q}”` : ''}`;
     if (!list.length) {
@@ -129,10 +129,6 @@ function pipeWhy() {
   ];
   return `<section class="section pipe-nest"><div class="wrap" style="padding:0"><div class="section-head"><div><span class="eyebrow">Why PVC conduit</span><h2 style="font-size:clamp(28px,3.4vw,42px)">Neat, protected wiring behind every wall</h2></div></div>
       <div class="pillars pillars-4">${items.map(([t, d]) => `<article class="pillar"><h4>${esc(t)}</h4><p>${esc(d)}</p></article>`).join('')}</div></div></section>`;
-}
-function rangeSection(xc) {
-  return `<section class="section" style="padding-bottom:12px"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Explore our range</span><h2 style="font-size:clamp(28px,3.4vw,42px)">Popular in ${esc(xc.short || xc.name)}</h2></div></div>
-      <div class="range-grid">${xc.range.map(([n, d, href, pid]) => { const p = product(pid); return `<a class="range" href="${href}"><span class="range-img">${p && p.images[0] ? `<img src="${esc(p.images[0])}" alt="" loading="lazy">` : ''}</span><b>${esc(n)}</b><small>${esc(d)}</small></a>`; }).join('')}</div></div></section>`;
 }
 
 function catBar(c) {

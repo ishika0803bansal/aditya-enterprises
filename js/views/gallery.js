@@ -1,5 +1,5 @@
 /* Gallery: only clean, high-resolution photographs (no catalogue crops, no text). Grid uses the -sm files, the lightbox the full ones. */
-import { esc, setMeta, lightbox, reveal } from '../ui.js';
+import { esc, setMeta, lightbox } from '../ui.js';
 
 const ITEMS = [
   ['assets/spaces/space-living', 'Homes', 'Living room with crystal chandelier and cove lighting'],
